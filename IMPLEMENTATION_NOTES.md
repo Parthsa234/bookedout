@@ -1,0 +1,52 @@
+# Sparq Labs landing page: implementation notes
+
+## Approach (per stakeholder direction)
+The **original page structure is kept exactly**: top bar → nav → hero + VSL → stats → tools → who we help → services tabs → how it works → offer → case studies → founder → reviews → why us → fit → form → FAQ → final CTA → footer.
+Only the colours, the copy and the booking flow changed.
+
+**Colours:** the reference page (vsl.getsparq.ai) couldn't be loaded from the build environment. The Sparq Labs brand palette was used instead (ink `#0B1220`, blue `#2E77FC`, teal `#24BBBB`, amber `#F5B83D` CTA). All colours live in the `:root` block at the top of `index.html`'s CSS. Send the reference page's hex codes to match it exactly.
+
+## Feedback → changes
+| # | Feedback | What changed |
+|---|---|---|
+| 1 | 10 meetings is a baseline, not a cap | Offer ladder reworked: Build → Month 1: **10+ qualified meetings (baseline target)** → Month 2+: Scale ("No fixed ceiling"). The old "5/month, then 10/month" copy and the "4 businesses a month" scarcity line are gone. A "not a guarantee" note sits under the CTA. FAQ updated. |
+| 2 | No US/Australia | Removed from the hero pills, trust line, ICP cards, fit list, final CTA, footer and meta description. Country selection is kept in the form. |
+| 3 | Industries | Med spas first, then HVAC, plumbing, cleaning and roofing. Each ICP card has 3 industry pains with fixes. Services tabs are written per industry. |
+| 4 | More than ads | The hero states the four pillars. Services cards 01–04 are marked **Core**: Performance marketing, Lead generation & capture, Automated follow-up, Appointment setting. The footer lists the same four. |
+| 5 | Case studies | Same 3 cards ($35k MRR, First 100, $100k webinars), expanded with Before / Goal / Challenge / What we did / Result rows plus an evidence slot. Missing data shows as **PENDING**. Nothing was invented. |
+| 6 | Peter | A placeholder card in the founder section, pending his verified credentials and photo. |
+| 7 | Booking | 3-step form (business → **3 qualification questions** → contact), then the live Cal.com calendar, then `/thank-you.html`. Confirmation only happens on Cal.com's booking event. Leads go to the CRM through `/api/lead.php`, and visitors only ever see friendly messages. |
+| 8 | Pricing | No pricing, no budget question. "Budget" was removed from the old consultation-form copy. |
+| 9 | Design | The new colour system, clearer headings, Core service highlighting and a cleaner hero trust line. The fake review marquee was removed. |
+| 10 | Hosting | Static files + PHP for Hostinger (`DEPLOY.md`). Vercel is not needed. |
+
+Fabricated content removed: the 14 sample reviews and the fake avatar "faces" with five stars. The Reviews section stays in the structure but is hidden until real reviews are added.
+
+## Still needed from Peter / Nishkarsh
+1. Peter's verified credentials, role, surname and photo.
+2. The VSL embed URL (it is probably on vsl.getsparq.ai). Put it in `VSL_EMBED_URL`.
+3. The Cal.com event link (`CAL_LINK`).
+4. The CRM webhook URL (in `api/config.php`).
+5. Case-study before/challenge details and anonymised dashboard screenshots. Sign-off that the $35k / $100k / 100-customer figures are verified.
+6. Real client reviews, with permission.
+7. Approval or a replacement for qualifier #3 (a draft). Q1 and Q2 come from the original form.
+8. Analytics IDs and a contact email.
+9. The approved domain (Spaceship was not accessible from here) and a privacy policy.
+10. The reference page's colours, if the brand palette used here doesn't match it.
+
+## QA (local PHP + Playwright)
+40/40 checks pass, with no console errors. They cover: section order matches the original; no US/AU, pricing, caps or fake reviews; the 4 pillars are present; validation; exactly 3 qualification questions; the lead payload; the Cal.com prefill and metadata (against a stub); a redirect only after the booking event; the confirmation states; the CRM-down message; and mobile/tablet layout.
+**Not tested:** a live Cal.com booking (Cal.com is blocked from the build environment), real CRM delivery, and the live Hostinger host.
+
+## Update 3 (white/blue, team, photos)
+- **Theme:** white and blue (navy bands for How it works, Why us, the final CTA and the footer). Corners are 4–8px; rounded shapes are kept only for buttons' soft edges, avatars and progress pills. Colours are in `:root` at the top of `index.html`.
+- **Team:** Nishkarsh and **Peter N.** side by side with photos. Peter's card says only what was supplied: "Performance Marketer, with extensive experience in growth". A PENDING note asks for his specific results.
+- **Industry photos:** hotlinked from Unsplash (`images.unsplash.com`). They couldn't be previewed from the build sandbox, so check that both show the right subject, or replace them with your own or Pexels images in `assets/img/`. If one fails to load, the panel falls back to a blue gradient.
+- **Case-study charts:** illustrative trend lines that end at each case study's stated result. They're labelled "Illustrative trend" and are **not** real dashboards. Replace them with real anonymised screenshots when available.
+- **Reviews:** the previous site's 12 sample reviews (locations removed) run in the floating marquee **only in placeholder mode**, under a red "SAMPLE: not real clients" label. They hide automatically when `SHOW_PLACEHOLDERS` is `false`. Do not publish them as real reviews; fake reviews breach the FTC rule on consumer reviews (16 CFR 465) and Meta's ad policies.
+
+## Update 4
+- Removed the PENDING "Before" / "The challenge" rows from the case studies and the PENDING note on Peter's card. Writing them ourselves would mean inventing client facts, so each case shows only what is known: goal, what we did, result. Add those rows back in `index.html` if the real details are supplied.
+- Case Studies and the booking section now use navy backgrounds (dark/light rhythm).
+- The nav bar uses frosted glass (`backdrop-filter`).
+- The booking form panel is wider, with larger fields, options and buttons.
