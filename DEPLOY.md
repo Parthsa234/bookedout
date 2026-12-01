@@ -15,9 +15,10 @@ Works on any Hostinger plan with PHP 7.4+ (8.x recommended) and Apache/LiteSpeed
 | | `GA4_ID` / `GTM_ID` / `META_PIXEL_ID` | Marketing (real IDs only) |
 | | `CONTACT_EMAIL`, `CONTACT_PHONE` | Peter / Nishkarsh |
 | | `QUALIFIERS[2]` text, then set `approved: true` | Stakeholder sign-off |
-| | `TEAM[1]` (Peter): name, role, `points`, `photo`, remove `pending` | Peter |
-| | `CASES[*]`: fill `challenge`, `strategy`, `worked`, `evidence` | Team |
-| | **`SHOW_PLACEHOLDERS: false`** | Set this last, before launch |
+| `index.html` | Peter's card (`.peer`, search "Peter"): fill in and remove `ph-only` | Peter |
+| | Case studies: fill the "Before" / "The challenge" rows and evidence images, then remove `ph-only` | Team |
+| | Reviews section (`#reviews`): add verified reviews only, then remove `ph-only` | Team |
+| `assets/js/config.js` | **`SHOW_PLACEHOLDERS: false`** (hides every PENDING item) | Set this last, before launch |
 | `api/config.php` (create from `api/config.example.php`) | `crm_webhook_url`, optional `crm_webhook_secret`, `backup_file`, `allowed_origins` | Ops (server only) |
 
 `config.js` is public. Never put keys or webhook URLs in it. Secrets go only in `api/config.php`, which is git-ignored and blocked from the web by `api/.htaccess`.
@@ -95,6 +96,8 @@ Set `backup_file` to a path **outside** `public_html` (e.g. `/home/u123456789/sp
 8. Run PageSpeed Insights on mobile.
 
 ## 6. Domain (requires approval)
+
+The VSL lives on `getsparq.ai`, so that appears to be an existing Sparq Labs domain, but I could not access Spaceship to confirm which domains exist or are approved. No DNS was changed.
 
 Domain discovery/configuration through the Spaceship API should only be done by someone with the approved credentials, and only after a domain is approved. Keep the key in a password manager or server environment, never in this repo or in `config.js`. Once a domain is approved:
 - point it at Hostinger (A record to the hPanel IP, or Hostinger nameservers),

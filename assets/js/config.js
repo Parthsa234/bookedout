@@ -14,7 +14,7 @@ window.SPARQ_CONFIG = {
      YouTube / Vimeo / Wistia EMBED url (e.g. https://player.vimeo.com/video/123?autoplay=1).
      Loaded only when a visitor clicks play (keeps the page fast). */
   VSL_EMBED_URL: "",
-  VSL_TITLE: "Watch: how the Sparq Labs appointment system works",
+  VSL_TITLE: "Watch: how we turn ads into booked appointments",
   VSL_LENGTH: "",                       // e.g. "4 min"
 
   /* Booking: Cal.com event link ("username/event-slug" or "team/x/event").
@@ -57,63 +57,5 @@ window.SPARQ_CONFIG = {
 
   /* Countries offered in the form. The page itself makes no geographic
      restriction; paid acquisition starts in Australia, cold email in the US. */
-  COUNTRIES: ["Australia", "United States", "United Kingdom", "Canada", "New Zealand", "Ireland", "Other"],
-
-  /* Team. Peter's details were not supplied — fill these in. With
-     SHOW_PLACEHOLDERS false, a member with pending:true is hidden. */
-  TEAM: [
-    { name: "Nishkarsh Agarwal", role: "Founder, Sparq Labs",
-      photo: "/assets/img/nishkarsh.webp", photoFallback: "/assets/img/nishkarsh.jpg",
-      points: [
-        "Funnels and marketing automation behind $35k+ MRR for a healthcare training business",
-        "Acquired the first 100 customers for a UK edtech start-up",
-        "Webinar funnels that generated $100k+",
-        "Grew a community to 1,170+ members"
-      ],
-      quote: "Most businesses don't need more clicks. They need qualified conversations on the calendar, and a system that follows up so their team doesn't have to." },
-    { name: "Peter", role: "ROLE — PENDING", pending: true, photo: "",
-      points: [], todo: "Peter's verified credentials, role, surname and an approved photo are needed here." }
-  ],
-
-  /* Case studies. Fields left null are rendered as PENDING (or hidden when
-     SHOW_PLACEHOLDERS is false). Add a new object to add a new card.
-     source: where the claim came from — keep this honest. */
-  CASES: [
-    { sector: "Funded B2B SaaS · San Francisco", metric: "102", metricLabel: "qualified meetings booked in one month",
-      background: "A funded SaaS company that needed a reliable flow of qualified sales conversations.",
-      challenge: null, strategy: null, worked: null,
-      results: "102 qualified meetings booked in a single month.",
-      evidence: null, source: "Approved proof point (internal, verified)" },
-    { sector: "Legal operations SaaS · UK", metric: "10–20", metricLabel: "meetings booked per day",
-      background: "A UK legal-operations software company selling to legal teams.",
-      challenge: null, strategy: null, worked: null,
-      results: "Sparq Labs is booking 10–20 meetings per day for the team.",
-      evidence: null, source: "Approved proof point (internal, verified)" },
-    { sector: "Service business", metric: "6×", metricLabel: "growth in 3 years",
-      background: "A service business. We used these same systems to help it grow.",
-      challenge: null, strategy: null, worked: null,
-      results: "6× growth in 3 years.",
-      evidence: null, source: "Approved proof point (softened version)" },
-    { sector: "Healthcare training", metric: "$35k+", metricLabel: "monthly recurring revenue",
-      background: "A growing healthcare training business that needed its full digital marketing strategy managed.",
-      challenge: null,
-      strategy: "Built funnels and marketing automations for appointment booking and pipeline opportunities.",
-      worked: null,
-      results: "$35k+ in monthly recurring revenue.",
-      evidence: null, source: "Existing site copy — needs sign-off" },
-    { sector: "Edtech start-up · UK", metric: "100", metricLabel: "first customers acquired",
-      background: "A career-training programme priced at $500–$1,500 that needed its first customers.",
-      challenge: null,
-      strategy: "Ran acquisition, and built and scaled the programme's community.",
-      worked: null,
-      results: "First 100 customers, and the community grown to 1,170+ members.",
-      evidence: null, source: "Existing site copy — needs sign-off" },
-    { sector: "Webinar funnels", metric: "$100k+", metricLabel: "generated through webinars",
-      background: "Turning cold audiences into paying customers through live webinars.",
-      challenge: null,
-      strategy: "Launched and ran webinar funnels over five years.",
-      worked: null,
-      results: "$100k+ generated in total.",
-      evidence: null, source: "Existing site copy — needs sign-off" }
-  ]
+  COUNTRIES: ["Australia", "United States", "United Kingdom", "Canada", "New Zealand", "Ireland", "Other"]
 };
