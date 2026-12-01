@@ -37,3 +37,10 @@ Fabricated content removed: the 14 sample reviews and the fake avatar "faces" wi
 ## QA (local PHP + Playwright)
 40/40 checks pass, with no console errors. They cover: section order matches the original; no US/AU, pricing, caps or fake reviews; the 4 pillars are present; validation; exactly 3 qualification questions; the lead payload; the Cal.com prefill and metadata (against a stub); a redirect only after the booking event; the confirmation states; the CRM-down message; and mobile/tablet layout.
 **Not tested:** a live Cal.com booking (Cal.com is blocked from the build environment), real CRM delivery, and the live Hostinger host.
+
+## Update 3 (white/blue, team, photos)
+- **Theme:** white and blue (navy bands for How it works, Why us, the final CTA and the footer). Corners are 4–8px; rounded shapes are kept only for buttons' soft edges, avatars and progress pills. Colours are in `:root` at the top of `index.html`.
+- **Team:** Nishkarsh and **Peter N.** side by side with photos. Peter's card says only what was supplied: "Performance Marketer, with extensive experience in growth". A PENDING note asks for his specific results.
+- **Industry photos:** hotlinked from Unsplash (`images.unsplash.com`). They couldn't be previewed from the build sandbox, so check that both show the right subject, or replace them with your own or Pexels images in `assets/img/`. If one fails to load, the panel falls back to a blue gradient.
+- **Case-study charts:** illustrative trend lines that end at each case study's stated result. They're labelled "Illustrative trend" and are **not** real dashboards. Replace them with real anonymised screenshots when available.
+- **Reviews:** the previous site's 12 sample reviews (locations removed) run in the floating marquee **only in placeholder mode**, under a red "SAMPLE: not real clients" label. They hide automatically when `SHOW_PLACEHOLDERS` is `false`. Do not publish them as real reviews; fake reviews breach the FTC rule on consumer reviews (16 CFR 465) and Meta's ad policies.
