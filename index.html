@@ -336,7 +336,7 @@ nav{background:rgba(255,255,255,.96)}nav.sc{box-shadow:0 8px 24px -20px rgba(10,
 .founder blockquote::before{color:var(--blue)}
 .journey span{border-radius:4px}.journey span.on{border-color:var(--blue)}.journey span.on i{background:var(--blue);color:#fff}
 .journey span.done{border-color:#9FD4D4;color:var(--teal)}.journey span.done i{background:var(--teal);color:#fff}
-input,select,.choice span{border-radius:5px;background:#fff}
+input,select,.choice span{border-radius:5px;background-color:#fff}
 select option,select optgroup{background:#fff;color:var(--ink)}
 .choice input:checked+span{background:#EEF4FF;border-color:var(--blue)}.choice input:checked+span::before{border-color:var(--blue)}
 .choice span::before{border-color:#9AA6BA}
@@ -382,6 +382,34 @@ footer{background:var(--deep);color:#B8C4DC;border:0}footer h4{color:#fff}footer
 @media(max-width:920px){.team{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.member{grid-template-columns:110px minmax(0,1fr);gap:14px}.gr{width:280px}.shot{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.mtrack{animation:none}}
+
+/* ===== update 4: glass nav, darker sections, bigger form ===== */
+nav{background:rgba(255,255,255,.55);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(10,29,68,.06)}
+nav.sc{background:rgba(255,255,255,.62);box-shadow:0 10px 30px -18px rgba(10,29,68,.35)}
+.deep .lead,.deep .sub{color:#B8C4DC}.deep .lead b{color:#fff}
+/* case studies on navy */
+.deep .cs{background:#0F2552;border-color:rgba(255,255,255,.12);color:#fff}
+.deep .cs .hd{background:transparent;border-color:rgba(255,255,255,.12)}
+.deep .cs .k{color:#5EE0E0}.deep .cs .big{color:#fff}.deep .cs .hd .mute{color:#B8C4DC}
+.deep .cs .row{border-color:rgba(255,255,255,.12)}.deep .cs .row b{color:#8FA3C7}
+.chart{color:var(--ink)}
+.deep .chart{border-color:transparent;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+/* booking on navy with a larger form */
+.apply{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:48px}
+.deep .apply li::before{background:#8FB4FF;color:var(--deep)}
+.deep .mini{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}.deep .mini .mute{color:#B8C4DC}
+#panel{color:var(--ink);padding:44px 44px 36px;box-shadow:0 40px 90px -40px rgba(0,0,0,.6);border:0}
+#panel .fs legend{font-size:25px;margin-bottom:6px}
+#panel label,#panel .qlabel{font-size:16.5px;margin:18px 0 8px}
+#panel input,#panel select{min-height:60px;font-size:17px;padding:14px 16px}
+#panel select{padding-right:44px}
+#panel .choice span{min-height:56px;font-size:16px;padding:14px 16px}
+#panel .frow .btn{min-height:62px;font-size:18px}
+#panel .pg{font-size:14px}#panel .pgb{height:10px}
+#panel .journey{font-size:13.5px}#panel .journey span{padding:8px 13px}
+.cal-wrap{min-height:640px}#cal-inline{min-height:620px}
+@media(max-width:920px){.apply{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){#panel{padding:24px 18px}#panel .fs legend{font-size:21px}}
 </style>
 </head>
 <body>
@@ -501,33 +529,27 @@ footer{background:var(--deep);color:#B8C4DC;border:0}footer h4{color:#fff}footer
 </div></section>
 
 <!-- CASE STUDIES -->
-<section class="band soft" id="results"><div class="wrap">
+<section class="band deep" id="results"><div class="wrap">
   <div class="center rv"><span class="eyebrow">Case studies</span><h2>Results we've delivered</h2><p class="lead">The same skills we bring to your business: funnels, marketing automation and appointment booking.</p></div>
   <div class="cases">
     <div class="cs rv"><div class="hd"><div class="k">Healthcare training business</div><div class="big" data-count="35" data-pre="$" data-suf="k+ MRR">$35k+ MRR</div><div class="mute" style="font-size:14px">Monthly recurring revenue</div></div>
       <div class="bd">
-        <div class="row ph-only"><b>Before</b><span class="todo">PENDING: starting point (revenue, lead flow)</span></div>
         <div class="row"><b>The goal</b>Manage the full digital marketing strategy for a growing healthcare training business.</div>
-        <div class="row ph-only"><b>The challenge</b><span class="todo">PENDING: what wasn't working</span></div>
         <div class="row"><b>What we did</b>Built funnels and marketing automations for appointment booking and pipeline opportunities.</div>
         <div class="row"><b>Result</b>$35k+ in monthly recurring revenue.</div></div>
-      <div class="chart" data-chart="mrr"><div class="ch"><span>Monthly recurring revenue</span><b>$35k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend · <span class="ph-only">real dashboard screenshot PENDING</span></div></div></div>
+      <div class="chart" data-chart="mrr"><div class="ch"><span>Monthly recurring revenue</span><b>$35k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
     <div class="cs rv"><div class="hd"><div class="k">Edtech start-up · UK</div><div class="big" data-count="100" data-pre="First ">First 100</div><div class="mute" style="font-size:14px">customers acquired</div></div>
       <div class="bd">
-        <div class="row ph-only"><b>Before</b><span class="todo">PENDING: starting point</span></div>
         <div class="row"><b>The goal</b>Win the first customers for a career-training program priced at $500–$1,500.</div>
-        <div class="row ph-only"><b>The challenge</b><span class="todo">PENDING: what wasn't working</span></div>
         <div class="row"><b>What we did</b>Ran acquisition and built and scaled the program's community.</div>
         <div class="row"><b>Result</b>First 100 customers, and the community grown to 1,170+ members.</div></div>
-      <div class="chart" data-chart="cust"><div class="ch"><span>Customers acquired</span><b>100</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend · <span class="ph-only">real dashboard screenshot PENDING</span></div></div></div>
+      <div class="chart" data-chart="cust"><div class="ch"><span>Customers acquired</span><b>100</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
     <div class="cs rv"><div class="hd"><div class="k">Webinar funnels</div><div class="big" data-count="100" data-pre="$" data-suf="k+">$100k+</div><div class="mute" style="font-size:14px">generated in total</div></div>
       <div class="bd">
-        <div class="row ph-only"><b>Before</b><span class="todo">PENDING: starting point</span></div>
         <div class="row"><b>The goal</b>Turn cold audiences into paying customers through live webinars.</div>
-        <div class="row ph-only"><b>The challenge</b><span class="todo">PENDING: what wasn't working</span></div>
         <div class="row"><b>What we did</b>Launched and ran webinar funnels over the last 5 years.</div>
         <div class="row"><b>Result</b>$100k+ generated in total.</div></div>
-      <div class="chart" data-chart="web"><div class="ch"><span>Webinar revenue (cumulative)</span><b>$100k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend · <span class="ph-only">real dashboard screenshot PENDING</span></div></div></div>
+      <div class="chart" data-chart="web"><div class="ch"><span>Webinar revenue (cumulative)</span><b>$100k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
   </div>
   <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="cases">Get results like these <span class="ar">→</span></a><div class="sub">Past results don't guarantee future outcomes.</div></div>
 </div></section>
@@ -548,8 +570,7 @@ footer{background:var(--deep);color:#B8C4DC;border:0}footer h4{color:#fff}footer
     <article class="member rv">
       <div class="mp"><picture><source srcset="/assets/img/peter.webp" type="image/webp"><img src="/assets/img/peter.jpg" alt="Peter N., Performance Marketer at Sparq Labs" width="400" height="500" loading="lazy"></picture></div>
       <div><h3>Peter N.</h3><div class="role">Performance Marketer</div>
-        <ul><li>Performance marketer with extensive experience in growth</li></ul>
-        <p class="ph-only" style="margin-top:10px"><span class="todo">ADD: Peter's specific results, platforms and years of experience</span></p></div>
+        <ul><li>Performance marketer with extensive experience in growth</li></ul></div>
     </article>
   </div>
   <!-- CTA 5 -->
@@ -585,7 +606,7 @@ footer{background:var(--deep);color:#B8C4DC;border:0}footer h4{color:#fff}footer
 </div></section>
 
 <!-- APPLY / BOOK -->
-<section class="band soft" id="apply"><div class="wrap apply">
+<section class="band deep" id="apply"><div class="wrap apply">
   <div class="rv">
     <span class="eyebrow">Free strategy call</span>
     <h2>Book your free strategy call</h2>

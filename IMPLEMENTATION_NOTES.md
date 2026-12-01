@@ -44,3 +44,9 @@ Fabricated content removed: the 14 sample reviews and the fake avatar "faces" wi
 - **Industry photos:** hotlinked from Unsplash (`images.unsplash.com`). They couldn't be previewed from the build sandbox, so check that both show the right subject, or replace them with your own or Pexels images in `assets/img/`. If one fails to load, the panel falls back to a blue gradient.
 - **Case-study charts:** illustrative trend lines that end at each case study's stated result. They're labelled "Illustrative trend" and are **not** real dashboards. Replace them with real anonymised screenshots when available.
 - **Reviews:** the previous site's 12 sample reviews (locations removed) run in the floating marquee **only in placeholder mode**, under a red "SAMPLE: not real clients" label. They hide automatically when `SHOW_PLACEHOLDERS` is `false`. Do not publish them as real reviews; fake reviews breach the FTC rule on consumer reviews (16 CFR 465) and Meta's ad policies.
+
+## Update 4
+- Removed the PENDING "Before" / "The challenge" rows from the case studies and the PENDING note on Peter's card. Writing them ourselves would mean inventing client facts, so each case shows only what is known: goal, what we did, result. Add those rows back in `index.html` if the real details are supplied.
+- Case Studies and the booking section now use navy backgrounds (dark/light rhythm).
+- The nav bar uses frosted glass (`backdrop-filter`).
+- The booking form panel is wider, with larger fields, options and buttons.
