@@ -77,7 +77,7 @@ font:800 17px Manrope;text-decoration:none;cursor:pointer;box-shadow:0 12px 28px
 .top{background:var(--deep);color:var(--mute);text-align:center;font:600 14px Manrope;padding:10px 16px;border-bottom:1px solid var(--line)}
 .top b{color:var(--ink)}.top a{color:var(--cta);font-weight:700}
 nav{position:sticky;top:0;z-index:40;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.sc{border-color:var(--line)}
+nav.scrolled{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:28px;padding:14px max(5vw,18px)}
 .logo{display:flex;align-items:center;gap:10px;font:800 21px Manrope;text-decoration:none;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
 .logo img{height:30px;width:auto}.logo span{color:var(--mute);font-weight:600}
@@ -291,7 +291,7 @@ nav .btn{min-height:44px;padding:10px 14px;font-size:14px}nav .wrap{gap:12px}.lo
 .btn:hover{box-shadow:0 14px 28px -14px rgba(27,91,216,.75)}
 .btn.sec{background:#fff}
 .top{background:var(--deep);color:#C9D5EC;border:0}.top b{color:#fff}.top a{color:#8FB4FF}
-nav{background:rgba(255,255,255,.96)}nav.sc{box-shadow:0 8px 24px -20px rgba(10,29,68,.5)}
+nav{background:rgba(255,255,255,.96)}nav.scrolled{box-shadow:0 8px 24px -20px rgba(10,29,68,.5)}
 .logo span{color:#55627A}
 .hero{background:linear-gradient(180deg,#EEF4FF 0%,#fff 70%)}
 .pills span{color:var(--ink);background:#fff;border-radius:4px}
@@ -385,7 +385,7 @@ footer{background:var(--deep);color:#B8C4DC;border:0}footer h4{color:#fff}footer
 
 /* ===== update 4: glass nav, darker sections, bigger form ===== */
 nav{background:rgba(255,255,255,.55);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(10,29,68,.06)}
-nav.sc{background:rgba(255,255,255,.62);box-shadow:0 10px 30px -18px rgba(10,29,68,.35)}
+nav.scrolled{background:rgba(255,255,255,.62);box-shadow:0 10px 30px -18px rgba(10,29,68,.35)}
 .deep .lead,.deep .sub{color:#B8C4DC}.deep .lead b{color:#fff}
 /* case studies on navy */
 .deep .cs{background:#0F2552;border-color:rgba(255,255,255,.12);color:#fff}
@@ -410,6 +410,13 @@ nav.sc{background:rgba(255,255,255,.62);box-shadow:0 10px 30px -18px rgba(10,29,
 .cal-wrap{min-height:640px}#cal-inline{min-height:620px}
 @media(max-width:920px){.apply{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#panel{padding:24px 18px}#panel .fs legend{font-size:21px}}
+/* ===== update 5: compact nav ===== */
+html{scroll-padding-top:64px}
+nav .wrap{padding:7px max(5vw,18px);gap:22px}
+.logo{font-size:17px;gap:8px}.logo img{height:22px}
+.links{gap:22px;font-size:14px}
+nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box-shadow:none}
+@media(max-width:640px){nav .wrap{padding:7px 14px}nav .btn{min-height:36px;padding:7px 12px;font-size:13px}.logo{font-size:16px}}
 </style>
 </head>
 <body>
@@ -809,7 +816,7 @@ $$('[data-count]').forEach(el=>cio.observe(el));
 /* scroll effects */
 const prog=$('#prog'),nav=$('#nav'),proc=$('#proc'),lnI=$('#lnI'),pss=$$('.ps');
 const onScroll=()=>{ const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-  prog.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`; nav.classList.toggle('sc',h.scrollTop>10);
+  prog.style.transform=`scaleX(${max>0?h.scrollTop/max:0})`; nav.classList.toggle('scrolled',h.scrollTop>10);
   const r=proc.getBoundingClientRect(),vh=innerHeight,p=Math.min(Math.max((vh*.8-r.top)/(r.height+vh*.2),0),1);
   lnI.style.transform=`scaleX(${p})`; pss.forEach((s,i)=>s.classList.toggle('on',p>0&&p>=i/(pss.length-1)-.02)); };
 addEventListener('scroll',onScroll,{passive:true}); onScroll();
