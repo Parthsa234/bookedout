@@ -46,11 +46,15 @@ hPanel → **Advanced → Git** can pull this repository into `public_html`. You
 
 ## 3. Connect Cal.com (the live calendar)
 
-1. In Cal.com, create the event type for the strategy call (the page copy says **20 minutes**; change the copy in `index.html` if the event length differs).
+1. **Add Peter as a booking host.** In Cal.com → **Teams**, create (or open) the Sparq Labs team and invite Peter. Then create the strategy-call event as a **team event type** with Nishkarsh and Peter as hosts:
+   - **Round Robin** (recommended): visitors see the combined availability of both hosts and each booking goes to whoever is free (shared availability).
+   - **Collective**: only shows times when *both* are free and invites both to every call.
+   Both hosts must connect their own calendar in Cal.com so busy times are respected.
 2. Event type → **Advanced**:
-   - Booking questions: keep *Name* and *Email*; add a *Phone* question (identifier `attendeePhoneNumber`) if you want it prefilled; keep *Additional notes* (we prefill it with the qualification answers + lead ID).
+   - Booking questions: keep *Name* and *Email*; add a *Phone* question (identifier `attendeePhoneNumber`) if you want it prefilled; keep *Additional notes* (we prefill it with the three qualification answers, including the monthly ad budget, + lead ID).
    - If you use **Requires confirmation**, the confirmation page will correctly say "awaiting confirmation" instead of "confirmed".
-3. Put `username/event-slug` into `CAL_LINK`.
+   - **Redirect on booking** → `https://<your-domain>/thank-you.html` and tick **Forward parameters**. The embedded calendar already sends visitors to the confirmation page when Cal.com fires its booking event; this setting makes the "open in a new tab" fallback land there too, instead of Cal.com's default page that lists the raw form responses. The confirmation page shows only the date, time and name, never the raw answers.
+3. Put the team link (`team/<team-slug>/<event-slug>`) into `CAL_LINK` in `assets/js/config.js`.
 4. Recommended, for a server-side record of every booking: Cal.com → Settings → Developer → **Webhooks** → add your CRM webhook for `BOOKING_CREATED`, `BOOKING_RESCHEDULED` and `BOOKING_CANCELLED`. The booking's `metadata.lead_id` matches the `lead_id` the site sent with the form, so the CRM can join booking ↔ lead. This is more reliable than the browser event alone (ad-blockers, closed tabs).
 
 ## 4. Connect the CRM

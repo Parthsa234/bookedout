@@ -50,3 +50,15 @@ Fabricated content removed: the 14 sample reviews and the fake avatar "faces" wi
 - Case Studies and the booking section now use navy backgrounds (dark/light rhythm).
 - The nav bar uses frosted glass (`backdrop-filter`).
 - The booking form panel is wider, with larger fields, options and buttons.
+
+## Update 6 (stakeholder feedback)
+- **No US/Australia** in the hero or page copy. The country dropdown in the form is kept, with **Other** as the last option.
+- **Offer:** reworded around *consistent booked appointments and qualified business opportunities*. The "10+ meetings" baseline and every other fixed number are gone (offer ladder, Why us, FAQ). "Meetings" is now "booked appointments" everywhere, including the confirmation page.
+- **Pricing:** none on the page. The client's programme price was removed from the EdTech case study. A FAQ says pricing is covered on the call.
+- **Qualification:** Q3 is now "How much can you invest in ads each month?" (Under $500 / $500–1,000 / $1,000–3,000 / $3,000+). The live Cal.com calendar shows after the three questions.
+- **Peter as a host:** a Cal.com configuration change (team event, Round Robin or Collective). See DEPLOY.md §3. `CAL_LINK` must be set to the team link.
+- **Confirmation:** `thank-you.html` was redesigned in the white/blue brand. It now also accepts Cal.com's "redirect on booking" parameters. It never shows raw form answers, and its broken `/#book` link was fixed to `/#apply`.
+- **Case studies:** moved from just after the offer to just before the booking form. They're retitled "Results from other industries", with an explicit "these are not med spa or home service results" line and an industry label on each card (Healthcare training, led by Peter / EdTech UK / Online education webinars). The hero stats strip that repeated these numbers was replaced with the four service pillars.
+- **Removed fabricated material:** the sample-review marquee (it was visible on the live site because `SHOW_PLACEHOLDERS` was `true`), the "illustrative trend" charts and the fake booking notifications (now labelled "Example"). `SHOW_PLACEHOLDERS` is now `false`, so developer PENDING boxes don't show to visitors.
+- **LTV $300,000 → $30,000:** no LTV example exists anywhere in this repository or its history, so nothing could be changed here. If it appears in the VSL, ad creative or the Cal.com event description, fix it there.
+- **Vercel note:** Vercel doesn't execute `api/lead.php`. With `CAL_LINK` set, the form still continues to the calendar, and the answers travel in the Cal.com booking notes and metadata. Without `CAL_LINK`, visitors see a "couldn't send your details" message.

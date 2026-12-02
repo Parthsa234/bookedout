@@ -8,7 +8,7 @@ window.SPARQ_CONFIG = {
   /* While true, missing assets render as red dashed "PENDING" boxes so the
      team can see what is outstanding. Set to false before launch: pending
      items are then hidden from visitors instead of shown. */
-  SHOW_PLACEHOLDERS: true,
+  SHOW_PLACEHOLDERS: false,
 
   /* VSL: the existing page had no video connected. Paste the approved
      YouTube / Vimeo / Wistia EMBED url (e.g. https://player.vimeo.com/video/123?autoplay=1).
@@ -17,9 +17,12 @@ window.SPARQ_CONFIG = {
   VSL_TITLE: "Watch: how we turn ads into booked appointments",
   VSL_LENGTH: "",                       // e.g. "4 min"
 
-  /* Booking: Cal.com event link ("username/event-slug" or "team/x/event").
-     The calendar shown after the qualification form is the live Cal.com
-     calendar for this link. Leave empty until the event type exists. */
+  /* Booking: Cal.com event link ("username/event-slug" or "team/<team>/<event>").
+     The calendar shown after the three qualification questions is the live
+     Cal.com calendar for this link. To book with BOTH Nishkarsh and Peter,
+     create a Cal.com TEAM event with both as hosts (Round Robin to share
+     availability, or Collective to require both) and put the team link here,
+     e.g. "team/sparq-labs/strategy-call". See DEPLOY.md section 3. */
   CAL_LINK: "",
   CAL_ORIGIN: "https://app.cal.com",
   CAL_EMBED_SRC: "https://app.cal.com/embed/embed.js",
@@ -39,10 +42,9 @@ window.SPARQ_CONFIG = {
   CONTACT_EMAIL: "",                    // e.g. "hello@<approved-domain>"
   CONTACT_PHONE: "",
 
-  /* Qualification questions (step 2 of the form). Q1 and Q2 are carried
-     over from the existing live form. Q3 is a DRAFT awaiting stakeholder
-     approval (approved:false) — edit text/options here, then set approved:true.
-     No pricing or budget questions, by instruction. */
+  /* The three qualification questions (step 2 of the form). Q1 and Q2 are
+     carried over from the existing live form. Q3 is the monthly ad-budget
+     question requested by stakeholders. No Sparq Labs pricing is shown. */
   QUALIFIERS: [
     { id: "q_volume", approved: true,
       label: "How many new appointments or jobs do you book per month right now?",
@@ -50,12 +52,11 @@ window.SPARQ_CONFIG = {
     { id: "q_priority", approved: true,
       label: "What do you need most?",
       options: ["More qualified leads and appointments", "Faster follow-up so leads don't go cold", "Both", "Not sure yet — I'd like advice"] },
-    { id: "q_capacity", approved: false,
-      label: "Could your team take on more appointments in the next 30 days?",
-      options: ["Yes, straight away", "Yes, with a little notice", "Not right now"] }
+    { id: "q_ad_budget", approved: true,
+      label: "How much can you invest in ads each month?",
+      options: ["Under $500", "$500–1,000", "$1,000–3,000", "$3,000+"] }
   ],
 
-  /* Countries offered in the form. The page itself makes no geographic
-     restriction; paid acquisition starts in Australia, cold email in the US. */
+  /* Countries offered in the form's dropdown. "Other" must stay last. */
   COUNTRIES: ["Australia", "United States", "United Kingdom", "Canada", "New Zealand", "Ireland", "Other"]
 };
