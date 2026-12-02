@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparq Labs — More Qualified Appointments for Med Spas and Home Service Businesses</title>
-<meta name="description" content="Sparq Labs turns ads into booked appointments for med spas and home service businesses: performance marketing, lead generation, automated follow-up and appointment setting, done for you.">
+<meta name="description" content="Sparq Labs helps med spas and home service businesses (HVAC, plumbing, roofing and cleaning) generate consistent booked appointments and qualified business opportunities: performance marketing, lead generation, automated follow-up and appointment setting, done for you.">
 <meta name="theme-color" content="#1B5BD8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sparq Labs">
@@ -15,8 +15,8 @@
 <link rel="icon" type="image/png" href="/assets/img/sparq-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="/assets/js/config.js?v=3"></script>
-<script src="/assets/js/analytics.js?v=3"></script>
+<script src="/assets/js/config.js?v=4"></script>
+<script src="/assets/js/analytics.js?v=4"></script>
 <!-- Analytics: set GA4_ID / GTM_ID / META_PIXEL_ID in assets/js/config.js (or paste vendor snippets here). Events fire via Sparq.track(). -->
 <style>
 /* STRUCTURE: unchanged from the original page.
@@ -410,6 +410,12 @@ nav.scrolled{background:rgba(255,255,255,.62);box-shadow:0 10px 30px -18px rgba(
 .cal-wrap{min-height:640px}#cal-inline{min-height:620px}
 @media(max-width:920px){.apply{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#panel{padding:24px 18px}#panel .fs legend{font-size:21px}}
+/* ===== update 6: stakeholder feedback ===== */
+.stats.pillars strong{font-size:18px;color:var(--blue);margin-bottom:6px}
+.stats.pillars span{font-size:14.5px;line-height:1.5;display:block}
+.cs .ind{display:inline-block;font:800 12px Manrope;letter-spacing:.06em;text-transform:uppercase;background:var(--sky);color:var(--blue);padding:5px 10px;border-radius:3px}
+.cs .big{margin-top:14px}
+#results .lead b{color:var(--ink)}
 /* ===== update 5: compact nav ===== */
 html{scroll-padding-top:64px}
 nav .wrap{padding:7px max(5vw,18px);gap:22px}
@@ -427,7 +433,7 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/img/sparq-mark.png" alt="" width="24" height="30">Sparq <span>Labs</span></a>
-  <div class="links"><a href="#who">Who we help</a><a href="#services">Services</a><a href="#offer">Our offer</a><a href="#results">Case studies</a><a href="#about">About</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#who">Who we help</a><a href="#services">Services</a><a href="#offer">Our offer</a><a href="#about">About</a><a href="#results">Track record</a><a href="#faq">FAQ</a></div>
   <!-- CTA 2 -->
   <a class="btn" href="#apply" data-cta="nav">Book a Strategy Call</a>
 </div></nav>
@@ -436,9 +442,9 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
 <header class="band hero"><div class="wrap">
   <div class="hgrid">
     <div>
-      <div class="pills rv"><span><i>●</i>Med spas</span><span><i>●</i>HVAC · Plumbing · Cleaning · Roofing</span><span><i>●</i>Ads + follow-up + booking, done for you</span></div>
-      <h1 class="rv">We turn your ads into <span class="hl">booked, qualified appointments.</span></h1>
-      <p class="lead rv">Sparq Labs is more than paid ads. We run your <b>performance marketing</b>, generate and capture every lead, <b>follow up automatically</b> and <b>set the appointments</b>, so your calendar fills with customers who are ready to buy.</p>
+      <div class="pills rv"><span><i>●</i>Med spas &amp; aesthetic clinics</span><span><i>●</i>Home services: HVAC · Plumbing · Roofing · Cleaning</span></div>
+      <h1 class="rv">Consistent <span class="hl">booked appointments</span> for med spas and home service businesses.</h1>
+      <p class="lead rv">Sparq Labs builds and runs the full system behind a fuller calendar: <b>performance marketing</b>, lead capture, <b>automated follow-up</b> and <b>appointment setting</b>. The goal is simple: a steady flow of booked appointments and qualified business opportunities, week after week.</p>
       <div class="hbtns rv">
         <!-- CTA 3 -->
         <a class="btn" href="#apply" data-cta="hero">Book a Strategy Call <span class="ar">→</span></a>
@@ -446,7 +452,7 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
       </div>
       <div class="trust rv">
         <img src="/assets/img/nishkarsh-sm.webp" alt="" width="40" height="40">
-        <div><b>Founder-led team</b><br>Free 20-minute strategy call · No obligation</div>
+        <div><b>Founder-led team</b><br>Free strategy call · No obligation · No long sales pitch</div>
       </div>
     </div>
     <div class="media rv">
@@ -456,15 +462,15 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
         <span class="ph"><span class="play"></span></span>
         <span class="cap"><span id="vsl-title">Watch: how we turn ads into booked appointments</span><small>Nishkarsh Agarwal, Founder<span id="vsl-len"></span></small></span>
       </button>
-      <div class="float f1"><span class="dot" style="background:rgba(36,187,187,.18);color:var(--teal)">✓</span><div><b>New booking: Botox consult</b><span>Thu 2:30 PM · from Instagram</span></div></div>
-      <div class="float f2"><span class="dot" style="background:rgba(46,119,252,.2);color:var(--blueL)">✓</span><div><b>Job booked: AC repair</b><span>Fri 9:00 AM · confirmed by SMS</span></div></div>
+      <div class="float f1"><span class="dot" style="background:rgba(36,187,187,.18);color:var(--teal)">✓</span><div><b>Example: consult booked</b><span>Med spa · lead followed up by SMS</span></div></div>
+      <div class="float f2"><span class="dot" style="background:rgba(46,119,252,.2);color:var(--blueL)">✓</span><div><b>Example: job booked</b><span>Home services · confirmed automatically</span></div></div>
     </div>
   </div>
-  <div class="stats rv">
-    <div><strong data-count="35" data-pre="$" data-suf="k+">$35k+</strong><span>MRR managed for a healthcare training client</span></div>
-    <div><strong data-count="100" data-pre="$" data-suf="k+">$100k+</strong><span>generated through webinars we launched</span></div>
-    <div><strong data-count="100">100</strong><span>first customers for a UK edtech start-up</span></div>
-    <div><strong data-count="1170" data-suf="+">1,170+</strong><span>community members grown</span></div>
+  <div class="stats pillars rv">
+    <div><strong>01 · Ads</strong><span>Performance marketing on Meta and Google, aimed at people ready to book</span></div>
+    <div><strong>02 · Leads</strong><span>Landing pages and forms that capture and qualify every enquiry</span></div>
+    <div><strong>03 · Follow-up</strong><span>Instant SMS and email follow-up so enquiries don't go cold</span></div>
+    <div><strong>04 · Booking</strong><span>Qualified prospects booked straight onto your calendar</span></div>
   </div>
 </div></header>
 
@@ -475,7 +481,7 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
 
 <!-- WHO WE HELP -->
 <section class="band" id="who"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Who we help</span><h2>Built for two kinds of business</h2><p class="lead">Both run on appointments. Both lose money when leads go cold and the calendar has gaps. Here's what we fix for each.</p></div>
+  <div class="center rv"><span class="eyebrow">Who we help</span><h2>Built for two kinds of business, and only these two</h2><p class="lead">Med spas and home service companies both run on booked appointments, and both lose revenue when enquiries go cold and the calendar has gaps. Here's what we fix for each.</p></div>
   <div class="icp">
     <div class="icpc rv">
       <div class="shot"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=70" alt="Aesthetician giving a client a facial treatment" loading="lazy" width="900" height="394" onerror="this.remove()"><span>Med spas &amp; aesthetic clinics</span></div>
@@ -524,41 +530,15 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
 
 <!-- OFFER -->
 <section class="band" id="offer"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Our offer</span><h2>10+ qualified meetings is where we start, not where we stop</h2><p class="lead">Our first-month target is a baseline of <b>10+ qualified meetings</b>. From there, we keep growing your pipeline to match what your team can handle.</p></div>
+  <div class="center rv"><span class="eyebrow">Our offer</span><h2>Consistent booked appointments and qualified business opportunities</h2><p class="lead">We don't sell clicks or impressions. We build the system that turns ad spend into <b>booked appointments</b> with people who fit your services, then keep improving it so the flow stays <b>consistent</b> and grows with your capacity.</p></div>
   <div class="ladder">
     <div class="lad l1 rv"><div class="when">Step 1 · Before launch</div><div class="num">Build</div><div class="unit">Your full lead-to-booking system</div><p>Campaigns, lead capture, automated follow-up and appointment setting, built and connected for you.</p></div>
-    <div class="lad l2 rv"><div class="when">Month 1</div><div class="num">10+</div><div class="unit">qualified meetings: our baseline target</div><p>Campaigns are live and leads are followed up and booked automatically.</p></div>
-    <div class="lad l3 rv"><span class="badge">No fixed ceiling</span><div class="when">Month 2 onwards</div><div class="num">Scale</div><div class="unit">more booked meetings as you grow</div><p>We optimise every month and increase volume in line with your team's capacity.</p></div>
+    <div class="lad l2 rv"><div class="when">Step 2 · Launch</div><div class="num">Book</div><div class="unit">Booked appointments on your calendar</div><p>Campaigns go live, and every lead is followed up, qualified and booked automatically.</p></div>
+    <div class="lad l3 rv"><span class="badge">Grows with you</span><div class="when">Step 3 · Ongoing</div><div class="num">Scale</div><div class="unit">More qualified opportunities as you grow</div><p>We optimise every month and increase volume in line with your team's capacity.</p></div>
   </div>
-  <div class="assure rv"><span>A baseline, not a limit</span><span>Done for you</span><span>Qualified meetings, not just clicks</span></div>
+  <div class="assure rv"><span>Booked appointments, not just clicks</span><span>Done for you</span><span>Scaled to your capacity</span></div>
   <!-- CTA 4 -->
-  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="offer">Book a Strategy Call <span class="ar">→</span></a><div class="sub">Targets depend on your market, offer and capacity, and are not a guarantee.</div></div>
-</div></section>
-
-<!-- CASE STUDIES -->
-<section class="band deep" id="results"><div class="wrap">
-  <div class="center rv"><span class="eyebrow">Case studies</span><h2>Results we've delivered</h2><p class="lead">The same skills we bring to your business: funnels, marketing automation and appointment booking.</p></div>
-  <div class="cases">
-    <div class="cs rv"><div class="hd"><div class="k">Healthcare training business</div><div class="big" data-count="35" data-pre="$" data-suf="k+ MRR">$35k+ MRR</div><div class="mute" style="font-size:14px">Monthly recurring revenue</div></div>
-      <div class="bd">
-        <div class="row"><b>The goal</b>Manage the full digital marketing strategy for a growing healthcare training business.</div>
-        <div class="row"><b>What we did</b>Built funnels and marketing automations for appointment booking and pipeline opportunities.</div>
-        <div class="row"><b>Result</b>$35k+ in monthly recurring revenue.</div></div>
-      <div class="chart" data-chart="mrr"><div class="ch"><span>Monthly recurring revenue</span><b>$35k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
-    <div class="cs rv"><div class="hd"><div class="k">Edtech start-up · UK</div><div class="big" data-count="100" data-pre="First ">First 100</div><div class="mute" style="font-size:14px">customers acquired</div></div>
-      <div class="bd">
-        <div class="row"><b>The goal</b>Win the first customers for a career-training program priced at $500–$1,500.</div>
-        <div class="row"><b>What we did</b>Ran acquisition and built and scaled the program's community.</div>
-        <div class="row"><b>Result</b>First 100 customers, and the community grown to 1,170+ members.</div></div>
-      <div class="chart" data-chart="cust"><div class="ch"><span>Customers acquired</span><b>100</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
-    <div class="cs rv"><div class="hd"><div class="k">Webinar funnels</div><div class="big" data-count="100" data-pre="$" data-suf="k+">$100k+</div><div class="mute" style="font-size:14px">generated in total</div></div>
-      <div class="bd">
-        <div class="row"><b>The goal</b>Turn cold audiences into paying customers through live webinars.</div>
-        <div class="row"><b>What we did</b>Launched and ran webinar funnels over the last 5 years.</div>
-        <div class="row"><b>Result</b>$100k+ generated in total.</div></div>
-      <div class="chart" data-chart="web"><div class="ch"><span>Webinar revenue (cumulative)</span><b>$100k+</b></div><svg viewBox="0 0 300 110" aria-hidden="true"></svg><div class="il">Illustrative trend</div></div></div>
-  </div>
-  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="cases">Get results like these <span class="ar">→</span></a><div class="sub">Past results don't guarantee future outcomes.</div></div>
+  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="offer">Book a Strategy Call <span class="ar">→</span></a><div class="sub">We agree realistic goals with you on the call. Results depend on your market, offer and capacity.</div></div>
 </div></section>
 
 <!-- FOUNDER + TEAM -->
@@ -566,32 +546,23 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
   <div class="quote-wide rv">
     <span class="eyebrow">Meet the team</span>
     <blockquote>"Local businesses don't need more clicks. They need qualified appointments, customers who show up, and systems that follow up so their team doesn't have to. That's what we build."</blockquote>
-    <p class="mute">Sparq Labs is founder-led. Every client gets a hands-on team that plans, builds and runs their campaigns, follow-up and booking.</p>
+    <p class="mute">Sparq Labs is founder-led. Every med spa and home service client gets a hands-on team that plans, builds and runs their campaigns, follow-up and booking.</p>
   </div>
   <div class="team">
     <article class="member rv">
       <div class="mp"><picture><source srcset="/assets/img/nishkarsh.webp" type="image/webp"><img src="/assets/img/nishkarsh.jpg" alt="Nishkarsh Agarwal, Founder of Sparq Labs" width="560" height="700" loading="lazy"></picture></div>
       <div><h3>Nishkarsh Agarwal</h3><div class="role">Founder, Sparq Labs</div>
-        <ul><li>Funnels and marketing automation behind $35k+ MRR</li><li>First 100 customers for a UK edtech start-up</li><li>Webinars that generated $100k+</li><li>Community grown to 1,170+ members</li></ul></div>
+        <ul><li>EdTech (UK): first 100 customers for a career-training start-up</li><li>Online education: webinar funnels that generated $100k+</li><li>EdTech community grown to 1,170+ members</li></ul></div>
     </article>
     <article class="member rv">
-      <div class="mp"><picture><source srcset="/assets/img/peter.webp" type="image/webp"><img src="/assets/img/peter.jpg" alt="Peter N., Performance Marketer at Sparq Labs" width="400" height="500" loading="lazy"></picture></div>
-      <div><h3>Peter N.</h3><div class="role">Performance Marketer</div>
-        <ul><li>Performance marketer with extensive experience in growth</li></ul></div>
+      <div class="mp"><picture><source srcset="/assets/img/peter.webp" type="image/webp"><img src="/assets/img/peter.jpg" alt="Peter N., Founder and COO of Sparq Labs" width="400" height="500" loading="lazy"></picture></div>
+      <div><h3>Peter N.</h3><div class="role">Founder, COO @ Sparq Labs</div>
+        <ul><li>Extensive experience in performance marketing and growth</li><li>Healthcare training: funnels and automation behind $35k+ MRR</li></ul></div>
     </article>
   </div>
   <!-- CTA 5 -->
   <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="founder">Book a call with our team <span class="ar">→</span></a></div>
 </div></section>
-
-<!-- REVIEWS: real, permissioned reviews only. Hidden until added. -->
-<section class="band soft ph-only" id="reviews"><div class="wrap">
-  <div class="center"><span class="eyebrow">Reviews</span><h2>What business owners say about us</h2></div>
-  <!-- Sample reviews (not real clients). This whole section stays hidden when SHOW_PLACEHOLDERS is false. Replace with verified reviews before showing it on the live site. -->
-</div>
-  <div class="marq"><div class="mtrack" id="row1"></div></div>
-  <div class="marq rev"><div class="mtrack" id="row2"></div></div>
-</section>
 
 <!-- WHY US -->
 <section class="band deep"><div class="wrap">
@@ -612,17 +583,40 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
   </div>
 </div></section>
 
+<!-- TRACK RECORD (other industries). Deliberately placed low on the page and labelled by industry so it is not read as med spa / home services results. -->
+<section class="band soft" id="results"><div class="wrap">
+  <div class="center rv"><span class="eyebrow">Our team's track record</span><h2>Results from other industries</h2><p class="lead">Before Sparq Labs, our team built the same funnels, automation and booking systems for businesses outside med spa and home services. <b>These are not med spa or home service results.</b> Each one is labelled with its industry.</p></div>
+  <div class="cases">
+    <div class="cs rv"><div class="hd"><span class="ind">Industry: Healthcare training</span><div class="big" data-count="35" data-pre="$" data-suf="k+ MRR">$35k+ MRR</div><div class="mute" style="font-size:14px">Monthly recurring revenue · led by Peter N.</div></div>
+      <div class="bd">
+        <div class="row"><b>The goal</b>Manage the full digital marketing strategy for a growing healthcare training business.</div>
+        <div class="row"><b>What we did</b>Built funnels and marketing automations for appointment booking and pipeline opportunities.</div>
+        <div class="row"><b>Result</b>$35k+ in monthly recurring revenue.</div></div></div>
+    <div class="cs rv"><div class="hd"><span class="ind">Industry: EdTech · UK</span><div class="big" data-count="100" data-pre="First ">First 100</div><div class="mute" style="font-size:14px">customers acquired</div></div>
+      <div class="bd">
+        <div class="row"><b>The goal</b>Win the first customers for a UK career-training programme.</div>
+        <div class="row"><b>What we did</b>Ran acquisition and built and scaled the programme's community.</div>
+        <div class="row"><b>Result</b>First 100 customers, and the community grown to 1,170+ members.</div></div></div>
+    <div class="cs rv"><div class="hd"><span class="ind">Industry: Online education · Webinars</span><div class="big" data-count="100" data-pre="$" data-suf="k+">$100k+</div><div class="mute" style="font-size:14px">generated through webinars</div></div>
+      <div class="bd">
+        <div class="row"><b>The goal</b>Turn cold audiences into paying customers through live webinars.</div>
+        <div class="row"><b>What we did</b>Launched and ran webinar funnels over the last 5 years.</div>
+        <div class="row"><b>Result</b>$100k+ generated in total.</div></div></div>
+  </div>
+  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="cases">Book a Strategy Call <span class="ar">→</span></a><div class="sub">Past results in other industries don't guarantee future outcomes.</div></div>
+</div></section>
+
 <!-- APPLY / BOOK -->
 <section class="band deep" id="apply"><div class="wrap apply">
   <div class="rv">
     <span class="eyebrow">Free strategy call</span>
     <h2>Book your free strategy call</h2>
-    <p class="mute">Answer 3 quick questions, then pick a time on our calendar. On the call you'll get:</p>
-    <ul><li>A plan for your services, market and capacity</li><li>The ad angles working in your industry right now</li><li>A walk-through of the follow-up and booking system we'd build for you</li><li>A clear action plan, even if we don't work together</li></ul>
+    <p class="mute">Answer 3 quick questions, then pick a time on our live calendar with Nishkarsh or Peter. On the call you'll get:</p>
+    <ul><li>A plan to generate consistent booked appointments for your services, market and capacity</li><li>The ad angles working in your industry right now</li><li>A walk-through of the follow-up and booking system we'd build for you</li><li>A clear action plan, even if we don't work together</li></ul>
     <div class="mini"><img src="/assets/img/nishkarsh-sm.webp" alt="Nishkarsh Agarwal" width="44" height="44" loading="lazy"><div><b>Nishkarsh Agarwal</b><br><span class="mute">Founder · reviews every application personally</span></div></div>
   </div>
   <div id="panel" class="rv">
-    <div class="journey" aria-label="Booking progress"><span id="j1" class="on"><i>1</i>Answer 3 questions</span><span id="j2"><i>2</i>Pick a time</span><span id="j3"><i>3</i>Confirmed</span></div>
+    <div class="journey" aria-label="Booking progress"><span id="j1" class="on"><i>1</i>Your details &amp; 3 questions</span><span id="j2"><i>2</i>Pick a time</span><span id="j3"><i>3</i>Confirmed</span></div>
     <form id="qform" novalidate>
       <div class="pg"><span id="pgT">Step 1 of 3</span><span>Takes about 60 seconds</span></div><div class="pgb"><i id="pgI"></i></div>
       <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -671,20 +665,20 @@ nav .btn{min-height:36px;padding:7px 14px;font-size:13.5px;border-radius:6px;box
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="final rv">
-    <h2>Ready to fill your calendar with qualified appointments?</h2>
+    <h2>Ready for a consistent flow of booked appointments?</h2>
     <p style="color:var(--mute);font-size:18px">Answer 3 quick questions, pick a time, and we'll show you exactly how we'd do it.</p>
     <!-- CTA 8 -->
-    <div class="ctaRow" style="margin-top:28px"><a class="btn" href="#apply" data-cta="final">Book a Strategy Call <span class="ar">→</span></a><div class="sub">Med spas · HVAC · Plumbing · Cleaning · Roofing</div></div>
+    <div class="ctaRow" style="margin-top:28px"><a class="btn" href="#apply" data-cta="final">Book a Strategy Call <span class="ar">→</span></a><div class="sub">Med spas · HVAC · Plumbing · Roofing · Cleaning</div></div>
   </div>
 </div></section>
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="/" style="margin-bottom:12px"><img src="/assets/img/sparq-mark.png" alt="" width="24" height="30" loading="lazy">Sparq <span>Labs</span></a><p style="margin:0">Performance marketing, lead generation, automated follow-up and appointment setting for med spas and home service businesses. Founded by Nishkarsh Agarwal.</p><p id="foot-contact" style="margin:10px 0 0"></p></div>
+    <div><a class="logo" href="/" style="margin-bottom:12px"><img src="/assets/img/sparq-mark.png" alt="" width="24" height="30" loading="lazy">Sparq <span>Labs</span></a><p style="margin:0">Performance marketing, lead generation, automated follow-up and appointment setting for med spas and home service businesses. Founded by Nishkarsh Agarwal and Peter N.</p><p id="foot-contact" style="margin:10px 0 0"></p></div>
     <div><h4>Services</h4><a href="#services">Performance marketing</a><a href="#services">Lead generation</a><a href="#services">Automated follow-up</a><a href="#services">Appointment setting</a></div>
-    <div><h4>Company</h4><a href="#who">Who we help</a><a href="#offer">Our offer</a><a href="#results">Case studies</a><a href="#apply">Book a Strategy Call</a></div>
+    <div><h4>Company</h4><a href="#who">Who we help</a><a href="#offer">Our offer</a><a href="#results">Track record</a><a href="#apply">Book a Strategy Call</a></div>
   </div>
-  <div class="legal">© <span id="yr"></span> Sparq Labs. Results shown are from past client work and aren't a guarantee of future results. Outcomes depend on your market, offer, capacity and follow-up.</div>
+  <div class="legal">© <span id="yr"></span> Sparq Labs. Track-record results shown are from past work in other industries (healthcare training, EdTech and online education) and aren't a guarantee of future results. Outcomes depend on your market, offer, capacity and follow-up.</div>
 </footer>
 
 <div class="sticky" id="sticky"><a class="btn" href="#apply" data-cta="sticky">Book a Strategy Call →</a></div>
@@ -754,53 +748,23 @@ const WHY=[
  ["shield","Transparent reporting","You see how many leads came in, how many booked and what each one cost."],
  ["team","Founder-led team","Nishkarsh and the team plan, build and run your account hands-on."],
  ["lead","Industry-specific playbooks","Campaigns and messages built for med spas and home services, not generic templates."],
- ["eye","Built to scale","10+ qualified meetings is the starting baseline. We grow volume as your capacity grows."]
+ ["eye","Built to scale","A consistent flow of booked appointments first, then more volume as your capacity grows."]
 ];
 $('#why').innerHTML=WHY.map(([i,t,p],n)=>`<div class="wy rv" style="transition-delay:${(n%3)*90}ms"><div class="ic"><svg viewBox="0 0 24 24">${IC[i]}</svg></div><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
 
 /* FAQ */
 const FAQ=[
  ["What exactly does Sparq Labs do?","We're more than an ad agency. We run your performance marketing on Meta and Google, capture every lead, follow up automatically by SMS and email, and set qualified appointments on your calendar. Then we handle reminders, rebooking and reviews."],
- ["Who do you work with?","Med spas and aesthetic clinics, and home service businesses: HVAC, plumbing, cleaning and roofing."],
- ["How many appointments can I expect?","Our first-month target is a baseline of 10+ qualified meetings. That's a starting point, not a limit: from there we scale volume to match your team's capacity. Results depend on your market, offer and follow-up, so we agree targets with you on the strategy call."],
+ ["Who do you work with?","Two kinds of business: med spas and aesthetic clinics, and home service businesses (HVAC, plumbing, roofing and cleaning)."],
+ ["Do you show pricing?","Pricing depends on your market and goals, so we cover it on the strategy call rather than on this page."],
+ ["How many appointments can I expect?","We don't promise a fixed number, because results depend on your market, offer, ad budget and follow-up. Our focus is a consistent flow of booked appointments and qualified business opportunities, scaled to what your team can handle. We agree realistic goals with you on the strategy call."],
  ["What counts as a \"qualified\" appointment?","Someone in your service area, interested in a service you offer, who books a real time slot. We agree the criteria with you before launch."],
- ["What happens after I fill in the form?","You'll see our live calendar straight away. Pick a time that suits you and you'll get a confirmation email with the details."],
+ ["What happens after I fill in the form?","After the three quick questions you'll see our live calendar straight away. Pick a time with Nishkarsh or Peter and you'll land on a confirmation page and get a confirmation email with the details."],
  ["Do I need to be tech-savvy?","No. We set up, connect and manage everything, and give you a simple walk-through of how it works."],
  ["Will it work with my current booking software?","In most cases, yes. We connect to common booking, CRM and payment tools. Tell us what you use on the call and we'll confirm."],
- ["Who is behind Sparq Labs?","Sparq Labs was founded by Nishkarsh Agarwal. He and the team plan, build and run every client's campaigns, follow-up and booking."]
+ ["Who is behind Sparq Labs?","Sparq Labs was founded by Nishkarsh Agarwal and Peter N. (Founder, COO). The team plans, builds and runs every client's campaigns, follow-up and booking."]
 ];
 $('#faqs').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-
-/* REVIEWS — SAMPLE placeholders from the previous site (locations removed). Replace with real, permissioned reviews. */
-const R=[
- ["Jessica M.","#C2185B","Med spa owner","Our weekdays used to have gaps. Now we have new consults booked every week.","Med spa"],
- ["Mike D.","#1565C0","Plumbing company owner","We went from waiting on referrals to booked jobs every week. The quote follow-ups won us work we'd have lost.","Plumbing"],
- ["Lauren T.","#0F7A73","Clinic director","The SMS reminders cut our no-shows noticeably. My front desk finally has time for the clients in the room.","Med spa"],
- ["Chris P.","#6D4C41","HVAC contractor","Job requests used to live in my texts. Now they come in with photos and go straight to the right crew.","HVAC"],
- ["Amanda R.","#7B1FA2","Aesthetic injector","Rebooking used to depend on whether we remembered. Now it just happens and clients come back on schedule.","Med spa"],
- ["Brian K.","#2E7D32","Roofing company owner","Every finished job asks for a review automatically. Our Google rating went up, and so did the phone calls.","Roofing"],
- ["Sophie W.","#AD1457","Med spa owner","Great communication from day one. Leads get followed up before we've even seen them.","Med spa"],
- ["Daniel H.","#00838F","Cleaning business owner","Booking requests used to come in at all hours with half the details. Now the form captures everything.","Cleaning"],
- ["Rachel G.","#5D4037","Wellness clinic owner","Every client walks in ready. Our consults are shorter and convert better.","Med spa"],
- ["Tom B.","#1E88E5","Plumbing business owner","Deposits up front changed everything. No more driving across town for someone who isn't home.","Plumbing"],
- ["Jason L.","#43A047","HVAC business owner","Clear reporting every month. I know exactly how many jobs came from the ads and what each one cost.","HVAC"],
- ["Kevin O.","#3949AB","Roofing contractor","Leads get a text within minutes, even when I'm on a roof. We're winning jobs we used to miss.","Roofing"]
-];
-if(C.SHOW_PLACEHOLDERS){
- const card=([n,c,m,q,ind])=>`<div class="gr"><div class="h"><span class="av" style="background:${c}">${esc(n[0])}</span><div><div class="nm">${esc(n)}</div><div class="meta">${esc(m)}</div></div></div><span class="stars">★★★★★</span><q>“${esc(q)}”</q><span class="it">${esc(ind)}</span></div>`;
- const a=R.slice(0,6),b=R.slice(6);
- $('#row1').innerHTML=[...a,...a].map(card).join(''); $('#row2').innerHTML=[...b,...b].map(card).join('');
-}
-
-/* CASE STUDY CHARTS — illustrative trend lines ending at each case study's stated result (no invented data points shown) */
-const CH={mrr:[4,6,7,10,13,15,19,22,26,30,33,35],cust:[2,5,9,14,20,28,37,47,58,71,85,100],web:[5,11,18,24,33,41,52,60,71,80,91,100]};
-$$('[data-chart]').forEach(el=>{ const d=CH[el.dataset.chart],svg=el.querySelector('svg'),W=300,H=110,pad=6,mx=Math.max(...d);
-  const pts=d.map((v,i)=>[pad+i*(W-2*pad)/(d.length-1),H-pad-(v/mx)*(H-2*pad-6)]);
-  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
-  const grid=[0.25,0.5,0.75].map(f=>`<line x1="0" x2="${W}" y1="${(H*f).toFixed(0)}" y2="${(H*f).toFixed(0)}" stroke="#E6EBF3" stroke-width="1"/>`).join('');
-  const bars=d.map((v,i)=>`<rect x="${(pts[i][0]-5).toFixed(1)}" y="${(H-pad-(v/mx)*(H-2*pad-6)*.55).toFixed(1)}" width="10" height="${((v/mx)*(H-2*pad-6)*.55).toFixed(1)}" fill="#E8F0FE"/>`).join('');
-  const last=pts[pts.length-1];
-  svg.innerHTML=grid+bars+`<path d="${line} L ${last[0]} ${H-pad} L ${pad} ${H-pad} Z" fill="rgba(27,91,216,.08)"/><path d="${line}" fill="none" stroke="#1B5BD8" stroke-width="2.2" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="4" fill="#1B5BD8" stroke="#fff" stroke-width="2"/>`; });
 
 /* reveal + counters */
 if('IntersectionObserver' in window && !reduce){
@@ -839,6 +803,6 @@ sio.observe($('.hero')); sio.observe($('#apply'));
 }
 </script>
 <!-- Qualification form → live Cal.com calendar → /thank-you.html (CRM via /api/lead.php) -->
-<script src="/assets/js/booking.js?v=3" defer></script>
+<script src="/assets/js/booking.js?v=4" defer></script>
 </body>
 </html>

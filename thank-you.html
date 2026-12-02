@@ -5,84 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Strategy Call | Sparq Labs</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#1B5BD8">
 <link rel="icon" type="image/png" href="/assets/img/sparq-mark.png">
-<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
-<script src="/assets/js/config.js?v=2"></script>
-<script src="/assets/js/analytics.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/assets/js/config.js?v=4"></script>
+<script src="/assets/js/analytics.js?v=4"></script>
+<style>
+:root{--ink:#0B1220;--mute:#55627A;--line:#DCE3EE;--deep:#0A1D44;--blue:#1B5BD8;--blueH:#1449B5;--sky:#E8F0FE;--teal:#0F7A7A;--amber:#B26B00}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#EEF4FF 0%,#fff 60%);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+nav{padding:12px max(5vw,18px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.8)}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 17px Manrope;text-decoration:none;color:var(--ink);letter-spacing:-.02em}
+.logo img{height:22px;width:auto}.logo span{color:var(--mute);font-weight:600}
+main{flex:1;display:grid;place-items:center;padding:clamp(32px,6vw,72px) 16px}
+.card{width:100%;max-width:620px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(26px,5vw,44px);box-shadow:0 30px 60px -40px rgba(10,29,68,.45)}
+.badge{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;margin-bottom:18px}
+.badge.pending{background:var(--amber)}.badge.neutral{background:var(--sky);color:var(--blue)}
+.badge svg{width:28px;height:28px}
+.kicker{display:block;font:800 12.5px Manrope;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:19px;margin:28px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 1em}.mut{color:var(--mute)}
+.when{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:22px 0 0;padding:18px 20px;border-radius:6px;background:#F5F8FD;border:1px solid var(--line)}
+.when dt{font:800 12px Manrope;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.when dd{margin:0;font-weight:700}.when a{color:var(--blue)}
+ol.next{list-style:none;counter-reset:n;padding:0;margin:0 0 22px}
+ol.next li{counter-increment:n;position:relative;padding:8px 0 8px 40px;color:var(--mute)}
+ol.next li::before{content:counter(n);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:4px;background:var(--sky);color:var(--blue);font:800 13px/26px Manrope;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:8px;background:var(--blue);color:#fff;font:800 16px Manrope;text-decoration:none;box-shadow:0 10px 22px -12px rgba(27,91,216,.6)}
+.btn:hover{background:var(--blueH)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px}
+@media(max-width:520px){.btn{width:100%}}
+</style>
 </head>
-<body class="dark" style="background:var(--ink)">
+<body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
 </svg>
-<nav class="nav sc" aria-label="Main"><div class="wrap">
-  <a class="logo" href="/" aria-label="Sparq Labs home"><img src="/assets/img/sparq-mark.png" alt="" width="24" height="30"><span>Sparq <b>Labs</b></span></a>
-</div></nav>
+<nav><a class="logo" href="/" aria-label="Sparq Labs home"><img src="/assets/img/sparq-mark.png" alt="" width="18" height="22">Sparq <span>Labs</span></a></nav>
 
-<main class="ty" style="position:relative">
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="ty-card" id="card">
-    <!-- Default (no booking data on this device): neutral, never claims a booking. -->
-    <div class="ty-badge neutral"><svg aria-hidden="true"><use href="#i-cal"/></svg></div>
-    <span class="kicker" style="color:var(--blue-t)">Strategy call</span>
-    <h1 style="font-size:clamp(30px,4vw,40px)">Looking for your booking?</h1>
+<main>
+  <div class="card" id="card">
+    <!-- Default (no booking data): neutral, never claims a booking. -->
+    <div class="badge neutral"><svg aria-hidden="true"><use href="#i-cal"/></svg></div>
+    <span class="kicker">Strategy call</span>
+    <h1>Looking for your booking?</h1>
     <p class="mut">If you booked a strategy call, your confirmation and calendar invite are in your inbox. If you haven't picked a time yet, you can do that now.</p>
-    <a class="btn" href="/#book">Book a Strategy Call <span class="ar" aria-hidden="true">→</span></a>
+    <a class="btn" href="/#apply">Book a Strategy Call <span aria-hidden="true">→</span></a>
   </div>
 </main>
+<footer>© <span id="yr"></span> Sparq Labs</footer>
 
 <script>
 (function () {
   "use strict";
   var S = window.Sparq || { config: window.SPARQ_CONFIG || {}, track: function () {} };
-  var C = S.config;
+  var C = S.config || {};
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* 1) Booking recorded by the Cal.com success event on our page (same tab, last 6 hours). */
   var b = null;
   try { b = JSON.parse(sessionStorage.getItem("sparq_booking")); } catch (e) {}
-  // Only trust a booking recorded by the Cal.com success event in this session within the last 6 hours.
-  if (!b || !b.at || Date.now() - b.at > 6 * 3600e3) { S.track("confirmation_view", { state: "no_booking_data" }); return; }
+  if (b && (!b.at || Date.now() - b.at > 6 * 3600e3)) b = null;
 
-  var tz = b.timezone || undefined, start = b.startTime ? new Date(b.startTime) : null, end = b.endTime ? new Date(b.endTime) : null;
+  /* 2) Fallback: Cal.com "redirect on booking" (e.g. booked in a new tab). Only a few known
+        fields are read; the visitor's form answers are never echoed back on this page. */
+  var source = "session";
+  if (!b) {
+    try {
+      var q = new URLSearchParams(location.search);
+      var pick = function () { for (var i = 0; i < arguments.length; i++) { var v = q.get(arguments[i]); if (v) return v.slice(0, 200); } return ""; };
+      var uid = pick("uid", "bookingUid", "bookingId"), st = pick("startTime", "start", "date");
+      if (uid || st) {
+        b = { uid: uid, startTime: st, endTime: pick("endTime", "end"), title: pick("title", "eventTypeSlug", "type"),
+              name: pick("attendeeName", "name"), email: pick("email", "attendeeEmail"),
+              status: pick("status") || (q.get("isConfirmationPending") === "true" ? "PENDING" : "ACCEPTED") };
+        source = "redirect";
+        // keep personal details out of the address bar / shared links
+        ["attendeeName", "name", "email", "attendeeEmail", "responses", "notes", "attendeePhoneNumber"].forEach(function (k) { q.delete(k); });
+        var qs = q.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      }
+    } catch (e) {}
+  }
+  if (!b) { S.track("confirmation_view", { state: "no_booking_data" }); return; }
+
+  var tz; try { tz = b.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  var start = b.startTime ? new Date(b.startTime) : null, end = b.endTime ? new Date(b.endTime) : null;
   var valid = start && !isNaN(start);
-  var dFmt = valid ? new Intl.DateTimeFormat(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: tz }).format(start) : "";
-  var tFmt = valid ? new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz }).format(start) +
-    (end && !isNaN(end) ? " – " + new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz, timeZoneName: "short" }).format(end) : "") : "";
-  var pending = /PENDING|AWAITING/.test(b.status || "");
+  var df = function (o) { try { return new Intl.DateTimeFormat(undefined, Object.assign({ timeZone: tz }, o)); } catch (e) { return new Intl.DateTimeFormat(undefined, o); } };
+  var dFmt = valid ? df({ weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(start) : "";
+  var tFmt = valid ? df({ hour: "numeric", minute: "2-digit" }).format(start) +
+    (end && !isNaN(end) ? " – " + df({ hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(end) : "") : "";
+  var pending = /PENDING|AWAITING/i.test(b.status || "");
   var first = (b.name || "").trim().split(/\s+/)[0];
+  var title = /[a-z]\s/i.test(b.title || "") ? b.title : "Sparq Labs strategy call";
 
   var contact = [];
   if (C.CONTACT_EMAIL) contact.push('<a href="mailto:' + esc(C.CONTACT_EMAIL) + '">' + esc(C.CONTACT_EMAIL) + "</a>");
   if (C.CONTACT_PHONE) contact.push('<a href="tel:' + esc(C.CONTACT_PHONE.replace(/[^\d+]/g, "")) + '">' + esc(C.CONTACT_PHONE) + "</a>");
 
   var html =
-    '<div class="ty-badge' + (pending ? " pending" : "") + '"><svg aria-hidden="true"><use href="#' + (pending ? "i-clock" : "i-check") + '"/></svg></div>' +
-    '<span class="kicker" style="color:var(--blue-t)">' + (pending ? "Request received" : "You're booked") + "</span>" +
-    '<h1 style="font-size:clamp(30px,4vw,40px)">' + (pending
+    '<div class="badge' + (pending ? " pending" : "") + '"><svg aria-hidden="true"><use href="#' + (pending ? "i-clock" : "i-check") + '"/></svg></div>' +
+    '<span class="kicker">' + (pending ? "Request received" : "You're booked") + "</span>" +
+    "<h1>" + (pending
       ? "Your requested time is awaiting confirmation" + (first ? ", " + esc(first) : "")
       : "Your strategy call is confirmed" + (first ? ", " + esc(first) : "")) + "</h1>" +
     '<p class="mut">' + (pending
       ? "We've received your booking request. You'll get an email as soon as the time is confirmed."
       : "A calendar invite is on its way to " + (b.email ? "<b>" + esc(b.email) + "</b>" : "your inbox") + ".") + "</p>" +
-    '<dl class="ty-when">' +
-      (b.title ? "<dt>Meeting</dt><dd>" + esc(b.title) + "</dd>" : "") +
+    '<dl class="when">' +
+      "<dt>Appointment</dt><dd>" + esc(title) + "</dd>" +
       (dFmt ? "<dt>Date</dt><dd>" + esc(dFmt) + "</dd>" : "") +
       (tFmt ? "<dt>Time</dt><dd>" + esc(tFmt) + "</dd>" : "") +
       (b.videoCallUrl && /^https:\/\//.test(b.videoCallUrl) ? '<dt>Join</dt><dd><a href="' + esc(b.videoCallUrl) + '" target="_blank" rel="noopener">Video call link</a></dd>' : "") +
     "</dl>" +
-    '<h2 style="font-size:20px;margin-bottom:10px">What happens next</h2>' +
+    "<h2>What happens next</h2>" +
     '<ol class="next">' +
-      "<li><span>Check your inbox for the " + (pending ? "confirmation email" : "calendar invite") + " and add it to your calendar. You can reschedule from that email if needed.</span></li>" +
-      "<li><span>We'll review your answers before the call, so we can focus on where your pipeline leaks today.</span></li>" +
-      "<li><span>On the call, you'll get a clear action plan for generating more qualified appointments, whether or not we work together.</span></li>" +
+      "<li>Check your inbox for the " + (pending ? "confirmation email" : "calendar invite") + " and add it to your calendar. You can reschedule from that email if needed.</li>" +
+      "<li>We'll review your answers before the call, so we can focus on where your pipeline leaks today.</li>" +
+      "<li>On the call, you'll get a clear plan for generating consistent booked appointments, whether or not we work together.</li>" +
     "</ol>" +
     (contact.length ? '<p class="mut" style="font-size:14.5px">Questions before the call? Reach us at ' + contact.join(" or ") + ".</p>" : "") +
     '<a class="btn ghost" href="/">Back to Sparq Labs</a>';
   document.getElementById("card").innerHTML = html;
   document.title = (pending ? "Booking request received" : "You're booked") + " | Sparq Labs";
-  S.track("confirmation_view", { state: pending ? "pending" : "confirmed" });
+  S.track("confirmation_view", { state: pending ? "pending" : "confirmed", source: source });
 })();
 </script>
 </body>
