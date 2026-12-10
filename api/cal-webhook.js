@@ -1,11 +1,11 @@
 const crypto = require("node:crypto");
-const { readRawBody, sendJson } = require("../lib/http");
+const { readRawBody, sendJson } = require("./_lib/http");
 const {
   getLeadById,
   findLeadByCalBookingUid,
   findLatestQualifiedLeadByEmail,
   updateLeadById,
-} = require("../lib/supabase");
+} = require("./_lib/supabase");
 
 function verifyCalSignature(rawBodyBuffer, signatureHeader, secret) {
   if (!signatureHeader || typeof signatureHeader !== "string" || !secret) {

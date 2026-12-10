@@ -16,11 +16,11 @@ const requiredFiles = [
   "api/book-session.js",
   "api/booking-status.js",
   "api/cal-webhook.js",
-  "lib/qualification-rules.js",
-  "lib/supabase.js",
-  "lib/session.js",
-  "lib/rate-limit.js",
-  "lib/http.js",
+  "api/_lib/qualification-rules.js",
+  "api/_lib/supabase.js",
+  "api/_lib/session.js",
+  "api/_lib/rate-limit.js",
+  "api/_lib/http.js",
   "supabase/migrations/001_bookedout_leads.sql",
 ];
 
@@ -40,11 +40,11 @@ const jsFiles = [
   "api/book-session.js",
   "api/booking-status.js",
   "api/cal-webhook.js",
-  "lib/qualification-rules.js",
-  "lib/supabase.js",
-  "lib/session.js",
-  "lib/rate-limit.js",
-  "lib/http.js",
+  "api/_lib/qualification-rules.js",
+  "api/_lib/supabase.js",
+  "api/_lib/session.js",
+  "api/_lib/rate-limit.js",
+  "api/_lib/http.js",
 ];
 
 for (const rel of jsFiles) {

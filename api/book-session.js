@@ -1,6 +1,6 @@
-const { sendJson, parseCookies } = require("../lib/http");
-const { SESSION_COOKIE_NAME, verifyBookingSessionToken } = require("../lib/session");
-const { getLeadById } = require("../lib/supabase");
+const { sendJson, parseCookies } = require("./_lib/http");
+const { SESSION_COOKIE_NAME, verifyBookingSessionToken } = require("./_lib/session");
+const { getLeadById } = require("./_lib/supabase");
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {

@@ -1,21 +1,21 @@
 const crypto = require("node:crypto");
-const { readJsonBody, sendJson, isHttpsRequest } = require("../lib/http");
-const { checkRateLimit, isSameOriginRequest, cleanString } = require("../lib/rate-limit");
+const { readJsonBody, sendJson, isHttpsRequest } = require("./_lib/http");
+const { checkRateLimit, isSameOriginRequest, cleanString } = require("./_lib/rate-limit");
 const {
   ALLOWED_BUSINESS_TYPES,
   ALLOWED_MONTHLY_APPOINTMENT_TIERS,
   ALLOWED_PRIMARY_GOALS,
   evaluateLeadQualification,
-} = require("../lib/qualification-rules");
+} = require("./_lib/qualification-rules");
 const {
   findRecentDuplicateLead,
   insertLead,
-} = require("../lib/supabase");
+} = require("./_lib/supabase");
 const {
   createBookingSessionToken,
   buildSessionCookie,
   clearSessionCookie,
-} = require("../lib/session");
+} = require("./_lib/session");
 
 function normalizeWebsiteUrl(rawUrl) {
   const cleaned = cleanString(rawUrl, 300);

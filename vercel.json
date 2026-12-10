@@ -5,12 +5,7 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/book", "destination": "/book.html" },
-    { "source": "/thank-you", "destination": "/thank-you.html" },
-    { "source": "/lib/(.*)", "destination": "/404.html" },
-    { "source": "/supabase/(.*)", "destination": "/404.html" },
-    { "source": "/scripts/(.*)", "destination": "/404.html" },
-    { "source": "/tests/(.*)", "destination": "/404.html" },
-    { "source": "/legacy-hostinger/(.*)", "destination": "/404.html" }
+    { "source": "/thank-you", "destination": "/thank-you.html" }
   ],
   "headers": [
     {

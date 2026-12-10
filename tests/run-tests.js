@@ -10,8 +10,8 @@ const leadHandler = require("../api/lead");
 const bookSessionHandler = require("../api/book-session");
 const bookingStatusHandler = require("../api/booking-status");
 const calWebhookHandler = require("../api/cal-webhook");
-const { evaluateLeadQualification } = require("../lib/qualification-rules");
-const { createBookingSessionToken, verifyBookingSessionToken } = require("../lib/session");
+const { evaluateLeadQualification } = require("../api/_lib/qualification-rules");
+const { createBookingSessionToken, verifyBookingSessionToken } = require("../api/_lib/session");
 
 function startMockSupabase() {
   const rows = [];
