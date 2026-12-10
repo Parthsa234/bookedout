@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Your Strategy Call | BookedOut</title>
+<title>Your Strategy Call | Sparq Labs</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1B5BD8">
 <link rel="icon" type="image/png" href="/assets/img/sparq-mark.png">
@@ -49,7 +49,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
 </svg>
-<nav><a class="logo" href="/" aria-label="BookedOut home"><img src="/assets/img/sparq-mark.png" alt="" width="18" height="22">Booked<span>Out</span></a></nav>
+<nav><a class="logo" href="/" aria-label="Sparq Labs home"><img src="/assets/img/sparq-mark.png" alt="" width="18" height="22">Sparq <span>Labs</span></a></nav>
 
 <main>
   <div class="card" id="card">
@@ -59,7 +59,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
     <p class="mut"><span class="spin"></span>Verifying your qualification and booking confirmation.</p>
   </div>
 </main>
-<footer>© <span id="yr"></span> BookedOut · Australian Home Services Growth</footer>
+<footer>© <span id="yr"></span> Sparq Labs · Australian Home Services Growth</footer>
 
 <script>
 (function () {
@@ -105,7 +105,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
         "<h1>Awaiting booking confirmation" + first + "</h1>" +
         '<p class="mut">Your time selection has been submitted to Cal.com and is awaiting final confirmation from our calendar webhook. Once confirmed, you will receive a calendar invitation by email.</p>' +
         '<a class="btn ghost" href="/book">Return to Calendar</a>';
-      document.title = "Awaiting Confirmation | BookedOut";
+      document.title = "Awaiting Confirmation | Sparq Labs";
       S.track("confirmation_view", { state: "awaiting_webhook_confirmation" });
       return;
     }
@@ -122,7 +122,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
         : "You haven't booked a meeting yet. Complete the short qualification form to unlock the strategy call calendar.") + "</p>" +
       '<a class="btn" href="' + esc(ctaHref) + '">' + esc(ctaText) + "</a>";
 
-    document.title = "Schedule Your Strategy Call | BookedOut";
+    document.title = "Schedule Your Strategy Call | Sparq Labs";
     S.track("confirmation_view", { state: "lead_submitted" });
   }
 
@@ -146,9 +146,9 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
         "<li>We'll review your trade, Australian service area and monthly job volume before we meet.</li>" +
         "<li>On the call, we'll map out a practical plan to generate more qualified enquiries and booked jobs.</li>" +
       "</ol>" +
-      '<a class="btn ghost" href="/">Back to BookedOut</a>';
+      '<a class="btn ghost" href="/">Back to Sparq Labs</a>';
 
-    document.title = "Strategy Call Confirmed | BookedOut";
+    document.title = "Strategy Call Confirmed | Sparq Labs";
     S.track("confirmation_view", { state: "meeting_confirmed" });
   }
 
@@ -160,7 +160,7 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
       "<h1>Your strategy call was cancelled" + first + "</h1>" +
       '<p class="mut">No problem—if you still want to explore generating more qualified enquiries and booked jobs for your home service business, you can pick a new time.</p>' +
       '<a class="btn" href="/book">Pick a New Time →</a>';
-    document.title = "Booking Cancelled | BookedOut";
+    document.title = "Booking Cancelled | Sparq Labs";
     S.track("confirmation_view", { state: "cancelled" });
   }
 
