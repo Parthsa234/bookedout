@@ -23,6 +23,11 @@ function startMockSupabase() {
     const bodyStr = Buffer.concat(chunks).toString("utf8");
     const u = new URL(req.url, "http://127.0.0.1");
 
+    if (String(req.headers.apikey || "").startsWith("sb_") && req.headers.authorization) {
+      res.statusCode = 401;
+      return res.end(JSON.stringify({ message: "sb_secret_ key must not be sent as Bearer JWT" }));
+    }
+
     if (!u.pathname.startsWith("/rest/v1/bookedout_leads")) {
       res.statusCode = 404;
       return res.end(JSON.stringify({ error: "not_found" }));
@@ -155,7 +160,8 @@ async function run() {
   const appPort = await appServer.listen();
 
   process.env.SUPABASE_URL = `http://127.0.0.1:${dbPort}`;
-  process.env.SUPABASE_SERVICE_ROLE_KEY = "test-service-role-secret-key";
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  process.env.SUPABASE_SECRET_KEY = "sb_secret_test_service_role_key";
   process.env.BOOKING_SESSION_SECRET = "test-booking-session-secret";
   process.env.CAL_WEBHOOK_SECRET = "test-cal-webhook-secret";
   delete process.env.QUALIFICATION_RULES_JSON;

@@ -24,12 +24,17 @@ function getSupabaseConfig() {
 }
 
 function buildHeaders(serviceKey, extra = {}) {
-  return {
+  const headers = {
     "Content-Type": "application/json",
     apikey: serviceKey,
-    Authorization: `Bearer ${serviceKey}`,
     ...extra,
   };
+  // Legacy JWT service_role keys (eyJ...) require Authorization: Bearer;
+  // modern sb_secret_* keys must NOT be sent as Bearer JWTs in Authorization.
+  if (!serviceKey.startsWith("sb_")) {
+    headers.Authorization = `Bearer ${serviceKey}`;
+  }
+  return headers;
 }
 
 async function supabaseFetch(path, options = {}) {
