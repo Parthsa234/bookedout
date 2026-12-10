@@ -1,0 +1,13 @@
+{
+  "name": "bookedout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BookedOut landing page, lead qualification funnel, Supabase integration, and Cal.com booking flow for Australian home service businesses.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/verify-build.js",
+    "test": "node tests/run-tests.js"
+  }
+}

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schedule Your Strategy Call | BookedOut</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B5BD8">
+<link rel="icon" type="image/png" href="/assets/img/sparq-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/assets/js/config.js?v=5"></script>
+<script src="/assets/js/analytics.js?v=5"></script>
+<style>
+:root{--ink:#0B1220;--mute:#55627A;--line:#DCE3EE;--deep:#0A1D44;--blue:#1B5BD8;--blueH:#1449B5;--sky:#E8F0FE;--teal:#0F7A7A;--bad:#C2272D;--grad:linear-gradient(90deg,#1B5BD8,#0F7A7A)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#EEF4FF 0%,#fff 55%);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+nav{padding:12px max(5vw,18px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);position:sticky;top:0;z-index:20}
+nav .wrap{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 17px Manrope;text-decoration:none;color:var(--ink);letter-spacing:-.02em}
+.logo img{height:22px;width:auto}.logo span{color:var(--mute);font-weight:600}
+main{flex:1;padding:clamp(28px,5vw,56px) max(4vw,16px)}
+.container{width:100%;max-width:1040px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 60px -40px rgba(10,29,68,.45)}
+.journey{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;font:700 13px Manrope}
+.journey span{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:4px;border:1px solid var(--line);color:var(--mute)}
+.journey span i{font-style:normal;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#EEF2F8;font-size:11px;color:var(--ink)}
+.journey span.on{border-color:var(--blue);color:var(--ink)}.journey span.on i{background:var(--blue);color:#fff}
+.journey span.done{border-color:#9FD4D4;color:var(--teal)}.journey span.done i{background:var(--teal);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 12.5px Manrope;color:var(--blue);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad)}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mute);font-size:17px;max-width:740px;margin:0 0 24px}
+.cal-shell{position:relative;min-height:620px;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+#my-cal-inline-free-home-services-growth-strategy-call{width:100%;min-height:620px;height:100%;overflow:auto}
+.loading{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:var(--mute);font-size:15px;background:rgba(255,255,255,.94);z-index:2}
+.spin{width:32px;height:32px;border-radius:50%;border:3px solid #E2E8F0;border-top-color:var(--blue);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{padding:16px 18px;border-radius:6px;font-size:15px;margin-top:16px;line-height:1.55}
+.notice.err{background:#FDECEC;color:#8E1B20;border:1px solid #F5C2C4}
+.notice.info{background:#EEF4FF;color:#1B3F8F;border:1px solid #CFDDFB}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:800 16px Manrope;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px -12px rgba(27,91,216,.6);margin-top:18px}
+.btn:hover{background:var(--blueH)}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sec:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.meta-note{margin-top:14px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px}
+@media(max-width:640px){.card{padding:20px 14px}.cal-shell,#my-cal-inline-free-home-services-growth-strategy-call{min-height:560px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="BookedOut home"><img src="/assets/img/sparq-mark.png" alt="" width="18" height="22">Booked<span>Out</span></a>
+    <a href="/#apply" style="font:700 14px Manrope;color:var(--mute);text-decoration:none">Edit details</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="card" id="book-card">
+      <div class="journey" aria-label="Booking progress">
+        <span class="done"><i>✓</i>Qualification form</span>
+        <span class="on"><i>2</i>Schedule strategy call</span>
+        <span><i>3</i>Confirmed</span>
+      </div>
+
+      <div id="session-checking" class="loading" style="position:relative;min-height:260px;background:transparent">
+        <span class="spin"></span>
+        <span>Verifying your qualification session…</span>
+      </div>
+
+      <div id="session-invalid" hidden>
+        <span class="eyebrow">Session required</span>
+        <h1>Please complete the qualification form first.</h1>
+        <p class="lead">Your booking session has expired or hasn't been verified yet. Answer the 3 quick steps on our home page to access the strategy call calendar.</p>
+        <div class="notice info" id="invalid-reason" role="status">Redirecting you back to the qualification form…</div>
+        <a class="btn" href="/#apply">Go to Qualification Form →</a>
+      </div>
+
+      <div id="booking-stage" hidden>
+        <span class="eyebrow">Free Home Services Growth Strategy Call</span>
+        <h1>You're a good fit. Let's schedule your strategy call.</h1>
+        <p class="lead">Choose a convenient time for your free Home Services Growth Strategy Call. We'll discuss your business, current lead generation process and opportunities to generate more qualified enquiries and booked jobs.</p>
+
+        <div class="cal-shell">
+          <div id="my-cal-inline-free-home-services-growth-strategy-call"></div>
+          <div class="loading" id="cal-loading">
+            <span class="spin"></span>
+            <span>Loading available strategy call times…</span>
+          </div>
+        </div>
+
+        <div class="notice err" id="cal-error" role="alert" hidden></div>
+
+        <div class="meta-note">
+          <span>🔒 Your details are prefilled securely for this session.</span>
+          <a href="/#apply" style="color:var(--blue);font-weight:700;text-decoration:none">Need to update your business details?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="yr"></span> BookedOut · Australian Home Services Growth</footer>
+
+<script>
+(function () {
+  "use strict";
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  var S = window.Sparq || { config: window.SPARQ_CONFIG || {}, track: function () {}, attribution: function () { return {}; }, withAttr: function (u) { return u; } };
+  var C = S.config || {};
+  var checkingEl = document.getElementById("session-checking");
+  var invalidEl = document.getElementById("session-invalid");
+  var stageEl = document.getElementById("booking-stage");
+  var loadingEl = document.getElementById("cal-loading");
+  var errorEl = document.getElementById("cal-error");
+
+  var CAL_NS = C.CAL_NAMESPACE || "free-home-services-growth-strategy-call";
+  var CAL_LINK = C.CAL_LINK || "shrinishkarsh/free-home-services-growth-strategy-call";
+  var CAL_ORIGIN = C.CAL_ORIGIN || "https://app.cal.com";
+  var CAL_EMBED_SRC = C.CAL_EMBED_SRC || "https://app.cal.com/embed/embed.js";
+  var CONTAINER_ID = "my-cal-inline-free-home-services-growth-strategy-call";
+
+  var loadTimeout = null;
+  var navigatingToConfirmation = false;
+
+  function showInvalidSession(msg) {
+    checkingEl.hidden = true;
+    stageEl.hidden = true;
+    invalidEl.hidden = false;
+    if (msg) document.getElementById("invalid-reason").textContent = msg;
+    S.track("book_session_invalid", {});
+    setTimeout(function () {
+      if (!navigatingToConfirmation) {
+        location.replace("/#apply");
+      }
+    }, 2800);
+  }
+
+  function showCalError(text) {
+    loadingEl.hidden = true;
+    errorEl.textContent = text;
+    errorEl.hidden = false;
+    if (!document.getElementById("cal-retry-btn")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "cal-retry-btn";
+      btn.className = "btn sec";
+      btn.textContent = "Reload Calendar";
+      btn.style.marginTop = "12px";
+      btn.addEventListener("click", function () { location.reload(); });
+      errorEl.appendChild(document.createElement("br"));
+      errorEl.appendChild(btn);
+    }
+  }
+
+  function handleBookingSubmitted() {
+    if (navigatingToConfirmation) return;
+    navigatingToConfirmation = true;
+    S.track("booking_submitted_embed", { event: CAL_LINK });
+    var target = S.withAttr("/thank-you?cal_submitted=1");
+    location.href = target;
+  }
+
+  function initCalEmbed(sessionData) {
+    var container = document.getElementById(CONTAINER_ID);
+    if (!container) return;
+
+    var prefill = sessionData.prefill || {};
+    var leadId = sessionData.leadId || "";
+
+    /* Official Cal.com inline embed loader — safely guarded against duplicate injection */
+    if (!window.__bookedoutCalBootstrapped) {
+      window.__bookedoutCalBootstrapped = true;
+      (function (C2, A, L) {
+        var p = function (a, ar) { a.q.push(ar); };
+        var d = C2.document;
+        C2.Cal = C2.Cal || function () {
+          var cal = C2.Cal;
+          var ar = arguments;
+          if (!cal.loaded) {
+            cal.ns = {};
+            cal.q = cal.q || [];
+            d.head.appendChild(d.createElement("script")).src = A;
+            cal.loaded = true;
+          }
+          if (ar[0] === L) {
+            var api = function () { p(api, arguments); };
+            var namespace = ar[1];
+            api.q = api.q || [];
+            if (typeof namespace === "string") {
+              cal.ns[namespace] = cal.ns[namespace] || api;
+              p(cal.ns[namespace], ar);
+              p(cal, ["initNamespace", namespace]);
+            } else {
+              p(cal, ar);
+            }
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, CAL_EMBED_SRC, "init");
+
+      window.Cal("init", CAL_NS, { origin: CAL_ORIGIN });
+      window.Cal.config = window.Cal.config || {};
+      window.Cal.config.forwardQueryParams = true;
+
+      var inlineConfig = {
+        layout: "month_view",
+        useSlotsViewOnSmallScreen: "true"
+      };
+      if (prefill.fullName) inlineConfig.name = prefill.fullName;
+      if (prefill.email) inlineConfig.email = prefill.email;
+      if (prefill.phone) inlineConfig.attendeePhoneNumber = prefill.phone;
+      if (leadId) inlineConfig["metadata[lead_id]"] = leadId;
+
+      var attr = S.attribution();
+      ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
+        if (attr[k]) inlineConfig[k] = attr[k];
+      });
+
+      window.Cal.ns[CAL_NS]("inline", {
+        elementOrSelector: "#" + CONTAINER_ID,
+        config: inlineConfig,
+        calLink: CAL_LINK
+      });
+
+      window.Cal.ns[CAL_NS]("ui", {
+        hideEventTypeDetails: false,
+        layout: "month_view"
+      });
+
+      window.Cal.ns[CAL_NS]("on", {
+        action: "linkReady",
+        callback: function () {
+          clearTimeout(loadTimeout);
+          loadingEl.hidden = true;
+          S.track("calendar_view", { has_calendar: true });
+        }
+      });
+
+      window.Cal.ns[CAL_NS]("on", {
+        action: "linkFailed",
+        callback: function () {
+          clearTimeout(loadTimeout);
+          showCalError("We couldn't load the booking calendar just now. Please click Reload Calendar below to try again.");
+        }
+      });
+
+      window.Cal.ns[CAL_NS]("on", {
+        action: "bookingSuccessfulV2",
+        callback: handleBookingSubmitted
+      });
+
+      window.Cal.ns[CAL_NS]("on", {
+        action: "bookingSuccessful",
+        callback: handleBookingSubmitted
+      });
+    }
+
+    clearTimeout(loadTimeout);
+    loadTimeout = setTimeout(function () {
+      if (!loadingEl.hidden) {
+        showCalError("The calendar is taking longer than expected to load. Please reload to continue booking.");
+      }
+    }, 20000);
+  }
+
+  fetch(C.BOOK_SESSION_ENDPOINT || "/api/book-session", {
+    method: "GET",
+    headers: { "Accept": "application/json" },
+    credentials: "same-origin"
+  })
+    .then(function (r) {
+      return r.json().catch(function () { return { valid: false }; }).then(function (data) {
+        if (!r.ok || !data.valid) {
+          throw new Error(data.error || "unauthorized");
+        }
+        return data;
+      });
+    })
+    .then(function (sessionData) {
+      checkingEl.hidden = true;
+      invalidEl.hidden = true;
+      stageEl.hidden = false;
+      initCalEmbed(sessionData);
+    })
+    .catch(function () {
+      showInvalidSession("Please complete the qualification form to access the strategy call calendar. Redirecting…");
+    });
+})();
+</script>
+</body>
+</html>
