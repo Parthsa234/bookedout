@@ -1,5 +1,6 @@
--- BookedOut Leads Table Migration (Idempotent)
+-- BookedOut Leads Table Migration (Idempotent & Upgrade-Safe)
 -- Safe to run on an existing Supabase database: does NOT drop or overwrite existing tables or rows.
+-- Make sure no partial lines are highlighted in Supabase SQL Editor when clicking Run.
 
 create extension if not exists pgcrypto;
 
@@ -29,6 +30,29 @@ create table if not exists public.bookedout_leads (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- If public.bookedout_leads already existed from an earlier setup, safely add any missing columns:
+alter table public.bookedout_leads add column if not exists full_name text;
+alter table public.bookedout_leads add column if not exists email text;
+alter table public.bookedout_leads add column if not exists phone text;
+alter table public.bookedout_leads add column if not exists business_name text;
+alter table public.bookedout_leads add column if not exists website_url text;
+alter table public.bookedout_leads add column if not exists business_type text;
+alter table public.bookedout_leads add column if not exists service_area text;
+alter table public.bookedout_leads add column if not exists monthly_appointments text;
+alter table public.bookedout_leads add column if not exists primary_goal text;
+alter table public.bookedout_leads add column if not exists qualification_status text;
+alter table public.bookedout_leads add column if not exists qualification_reason text;
+alter table public.bookedout_leads add column if not exists status text default 'lead_submitted';
+alter table public.bookedout_leads add column if not exists source text default 'bookedout-landing';
+alter table public.bookedout_leads add column if not exists cal_booking_uid text;
+alter table public.bookedout_leads add column if not exists cal_booking_start timestamptz;
+alter table public.bookedout_leads add column if not exists cal_booking_end timestamptz;
+alter table public.bookedout_leads add column if not exists cal_booking_status text;
+alter table public.bookedout_leads add column if not exists attribution jsonb default '{}'::jsonb;
+alter table public.bookedout_leads add column if not exists submission_hash text;
+alter table public.bookedout_leads add column if not exists created_at timestamptz default now();
+alter table public.bookedout_leads add column if not exists updated_at timestamptz default now();
 
 -- Indexes for deduplication, lookup by email/status, and Cal.com webhook matching
 create unique index if not exists bookedout_leads_cal_booking_uid_uidx
