@@ -16,6 +16,7 @@ const { createBookingSessionToken, verifyBookingSessionToken } = require("../api
 function startMockSupabase() {
   const rows = [];
   let failInsert = false;
+  let rejectColumn = null;
 
   const server = http.createServer(async (req, res) => {
     const chunks = [];
@@ -39,6 +40,10 @@ function startMockSupabase() {
         return res.end(JSON.stringify({ message: "Simulated DB failure" }));
       }
       const payload = JSON.parse(bodyStr);
+      if (rejectColumn && rejectColumn in payload) {
+        res.statusCode = 400;
+        return res.end(JSON.stringify({ code: "PGRST204", message: `Could not find the '${rejectColumn}' column of 'bookedout_leads' in the schema cache` }));
+      }
       const row = {
         id: crypto.randomUUID(),
         created_at: new Date().toISOString(),
@@ -103,6 +108,7 @@ function startMockSupabase() {
   return {
     rows,
     setFailInsert(v) { failInsert = v; },
+    setRejectColumn(v) { rejectColumn = v; },
     listen: () => new Promise((resolve) => server.listen(0, "127.0.0.1", () => resolve(server.address().port))),
     close: () => new Promise((resolve) => server.close(resolve)),
   };
@@ -422,6 +428,61 @@ async function run() {
     const expiredToken = createBookingSessionToken(okJson.leadId, "qualified", -10);
     assert.equal(verifyBookingSessionToken(expiredToken).valid, false);
     check("13. Expired booking session token is rejected");
+
+    // 13. Multi-select business goals
+    delete process.env.QUALIFICATION_RULES_JSON;
+    const multiPayload = {
+      ...validLeadPayload,
+      email: "alex@brightcleaning.com.au",
+      business_name: "Bright Cleaning Co",
+      business_type: "Cleaning",
+      primary_goal: undefined,
+      primary_goals: ["Automate lead follow-ups", "Get more booked jobs"],
+    };
+    const multiRes = await fetch(`${baseUrl}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(multiPayload),
+    });
+    assert.equal(multiRes.status, 200);
+    const multiRow = mockDb.rows.find((r) => r.email === "alex@brightcleaning.com.au");
+    assert.deepEqual(multiRow.primary_goals, ["Get more booked jobs", "Automate lead follow-ups"]);
+    assert.equal(multiRow.primary_goal, "Get more booked jobs; Automate lead follow-ups");
+    check("14. Multi-select goals stored as primary_goals[] plus joined primary_goal text");
+
+    const badGoalRes = await fetch(`${baseUrl}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...multiPayload, email: "x@y.com.au", primary_goals: ["Get more booked jobs", "Hack the planet"] }),
+    });
+    assert.equal(badGoalRes.status, 422);
+    assert.ok((await badGoalRes.json()).fields.primary_goals);
+    const noGoalRes = await fetch(`${baseUrl}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...multiPayload, email: "x@y.com.au", primary_goals: [] }),
+    });
+    assert.equal(noGoalRes.status, 422);
+    check("15. Unknown or empty goal selections are rejected");
+
+    mockDb.setRejectColumn("primary_goals");
+    const legacyRes = await fetch(`${baseUrl}/api/lead`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...multiPayload, email: "legacy@db.com.au" }),
+    });
+    mockDb.setRejectColumn(null);
+    assert.equal(legacyRes.status, 200);
+    const legacyRow = mockDb.rows.find((r) => r.email === "legacy@db.com.au");
+    assert.equal(legacyRow.primary_goals, undefined);
+    assert.equal(legacyRow.primary_goal, "Get more booked jobs; Automate lead follow-ups");
+    check("16. Lead still saves if migration 002 (primary_goals column) hasn't been run");
+
+    const goalRules = { rulesApprovalStatus: "approved", excludedGoals: ["Automate lead follow-ups"] };
+    const base = { business_type: "Plumbing", service_area: "Sydney", monthly_appointments: "10–30" };
+    assert.equal(evaluateLeadQualification({ ...base, primary_goals: ["Automate lead follow-ups"] }, goalRules).qualified, false);
+    assert.equal(evaluateLeadQualification({ ...base, primary_goals: ["Automate lead follow-ups", "Get more booked jobs"] }, goalRules).qualified, true);
+    check("17. excludedGoals only disqualifies when every selected goal is excluded");
 
     console.log(`\nAll ${passed} integration checks passed.`);
   } finally {

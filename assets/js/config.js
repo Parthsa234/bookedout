@@ -7,7 +7,7 @@ window.SPARQ_CONFIG = {
   SHOW_PLACEHOLDERS: false,
 
   /* VSL */
-  VSL_EMBED_URL: "",
+  VSL_EMBED_URL: "", // VSL section is removed from the page until a video is ready
   VSL_TITLE: "Watch: how we turn ad spend into booked jobs for Australian home services",
   VSL_LENGTH: "",
 
@@ -26,7 +26,7 @@ window.SPARQ_CONFIG = {
   /* Analytics IDs (leave empty until verified production IDs are provided) */
   GA4_ID: "",
   GTM_ID: "",
-  META_PIXEL_ID: "",
+  META_PIXEL_ID: "1511644267735697",
 
   /* Visitor-facing contact details */
   CONTACT_EMAIL: "",

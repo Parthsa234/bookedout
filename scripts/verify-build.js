@@ -22,6 +22,7 @@ const requiredFiles = [
   "api/_lib/rate-limit.js",
   "api/_lib/http.js",
   "supabase/migrations/001_bookedout_leads.sql",
+  "supabase/migrations/002_multi_select_goals.sql",
 ];
 
 for (const rel of requiredFiles) {

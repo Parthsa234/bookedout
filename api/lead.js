@@ -75,7 +75,7 @@ function createSubmissionHash(lead) {
         lead.business_type,
         lead.service_area.toLowerCase(),
         lead.monthly_appointments,
-        lead.primary_goal,
+        [...lead.primary_goals].sort(),
       ])
     )
     .digest("hex");
@@ -125,7 +125,14 @@ module.exports = async function handler(req, res) {
   const businessType = cleanString(body.business_type, 80);
   const serviceArea = cleanString(body.service_area, 120);
   const monthlyAppointments = cleanString(body.monthly_appointments, 40);
-  const primaryGoal = cleanString(body.primary_goal, 120);
+  // Goal question is multi-select. Accept primary_goals (array) and, for older
+  // clients, a single primary_goal string.
+  const rawGoals = Array.isArray(body.primary_goals)
+    ? body.primary_goals
+    : body.primary_goal
+      ? [body.primary_goal]
+      : [];
+  const primaryGoals = [...new Set(rawGoals.slice(0, 10).map((g) => cleanString(g, 120)).filter(Boolean))];
 
   const invalidFields = {};
   if (fullName.length < 2) invalidFields.full_name = "Please enter your full name.";
@@ -136,7 +143,9 @@ module.exports = async function handler(req, res) {
   if (!ALLOWED_BUSINESS_TYPES.includes(businessType)) invalidFields.business_type = "Please select your home service business type.";
   if (serviceArea.length < 2) invalidFields.service_area = "Please select or enter your service area.";
   if (!ALLOWED_MONTHLY_APPOINTMENT_TIERS.includes(monthlyAppointments)) invalidFields.monthly_appointments = "Please select your current monthly jobs or appointments.";
-  if (!ALLOWED_PRIMARY_GOALS.includes(primaryGoal)) invalidFields.primary_goal = "Please select your biggest business goal.";
+  if (primaryGoals.length === 0 || !primaryGoals.every((g) => ALLOWED_PRIMARY_GOALS.includes(g))) {
+    invalidFields.primary_goals = "Please select at least one business goal.";
+  }
 
   if (Object.keys(invalidFields).length > 0) {
     return sendJson(res, 422, {
@@ -156,7 +165,9 @@ module.exports = async function handler(req, res) {
     business_type: businessType,
     service_area: serviceArea,
     monthly_appointments: monthlyAppointments,
-    primary_goal: primaryGoal,
+    // Keep ALLOWED_PRIMARY_GOALS order so the stored text is stable.
+    primary_goals: ALLOWED_PRIMARY_GOALS.filter((g) => primaryGoals.includes(g)),
+    primary_goal: ALLOWED_PRIMARY_GOALS.filter((g) => primaryGoals.includes(g)).join("; "),
     attribution: sanitizeAttribution(body.attribution),
   };
 
