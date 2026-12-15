@@ -53,7 +53,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--white);color:var(--ink);font:17px/1.65 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4{margin:0 0 .5em;text-wrap:balance;letter-spacing:-.025em;line-height:1.1;font-weight:800}
-h1{font-size:clamp(38px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em}
+h1{font-size:clamp(34px,4.8vw,60px);line-height:1.02;letter-spacing:-.035em}
 h2{font-size:clamp(30px,3.6vw,46px)}
 h3{font-size:20px;line-height:1.3;letter-spacing:-.015em}
 p{margin:0 0 1em}a{color:inherit}img{max-width:100%}
@@ -123,7 +123,11 @@ nav .btn{min-height:42px;padding:9px 18px;font-size:14.5px;border-radius:9px;box
   radial-gradient(ellipse 40% 50% at 10% 90%,rgba(185,166,255,.22),transparent 70%),
   radial-gradient(ellipse 30% 30% at 60% 100%,rgba(255,178,30,.14),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,#000,transparent 75%)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hgrid{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hcopy{max-width:960px;display:flex;flex-direction:column;align-items:center}
+.hero .ticks,.hbtns{justify-content:center}
+.trust{text-align:left;margin-inline:auto}
+.hero h1{max-width:960px}.hero .lead{margin-inline:auto;max-width:720px}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font:700 13.5px/1.3 Manrope;color:#DCE4F5;margin-bottom:24px}
 .pill b{background:var(--cta);color:var(--ctaInk);border-radius:999px;padding:3px 9px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 .hero h1{margin-bottom:22px}
@@ -133,28 +137,6 @@ nav .btn{min-height:42px;padding:9px 18px;font-size:14.5px;border-radius:9px;box
 .trust{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.1);font-size:14.5px;color:#B7C3DD;max-width:560px}
 .avs{display:flex;flex:none}.avs img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);box-shadow:0 0 0 1px rgba(255,255,255,.25)}.avs img+img{margin-left:-12px}
 .trust b{color:#fff;display:block;font-size:15px}
-
-/* hero visual: lead-to-booking timeline (illustration) */
-.sys{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.sys-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;font:700 13px Manrope;color:#B7C3DD}
-.sys-h b{color:#fff;font-size:15px}
-.live{display:inline-flex;align-items:center;gap:7px;font:800 11.5px Manrope;letter-spacing:.08em;text-transform:uppercase;color:#7EE2B0}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.6)}100%{box-shadow:0 0 0 10px rgba(18,183,106,0)}}
-.ev{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:10px;opacity:.35;transform:translateX(10px);transition:opacity .5s var(--ease),transform .5s var(--ease),background .5s,border-color .5s}
-.ev.on{opacity:1;transform:none;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16)}
-.ev .i{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(127,168,255,.16);color:var(--blueL)}
-.ev .i svg{width:20px;height:20px}
-.ev b{display:block;font-size:14.5px;line-height:1.3;color:#fff}.ev span{font-size:13px;color:#A9B6D2;line-height:1.35;display:block}
-.ev time{font:700 12px Manrope;color:#A9B6D2;white-space:nowrap}
-.ev.done .i{background:rgba(18,183,106,.18);color:#5CE0A0}
-.ev.done.on{background:rgba(18,183,106,.12);border-color:rgba(18,183,106,.4)}
-.sys-f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#8A97B0}
-.sys-f strong{font:800 22px Manrope;color:#fff;letter-spacing:-.02em}
-.sys-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}.sys-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--ok));transition:width .6s var(--ease)}
-.glow{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(60px);z-index:-1;animation:drift 12s ease-in-out infinite}
-.g1{background:rgba(37,99,235,.55);top:-60px;right:-60px}.g2{background:rgba(255,178,30,.25);bottom:-70px;left:-50px;animation-delay:-6s}
-@keyframes drift{50%{transform:translate(-20px,24px) scale(1.1)}}
 
 /* pillars strip under hero */
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,80px)}
@@ -171,22 +153,6 @@ nav .btn{min-height:42px;padding:9px 18px;font-size:14.5px;border-radius:9px;box
 .mq li{font:800 19px Manrope;color:#9AA6BC;letter-spacing:-.01em;white-space:nowrap}
 .mq:hover ul{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-100%)}}
-
-/* problem */
-.prob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
-.statc{background:var(--navy);color:#fff;border-radius:24px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden;box-shadow:var(--sh-l)}
-.statc::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-110px;top:-110px;background:radial-gradient(circle,rgba(255,178,30,.35),transparent 70%)}
-.statc .big{font:800 clamp(72px,9vw,112px)/.9 Manrope;letter-spacing:-.05em;background:linear-gradient(120deg,#fff,#FFD27A);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-.statc p{font-size:18px;color:#DCE4F5;position:relative;z-index:1}
-.statc cite{display:block;font:600 12.5px/1.5 Manrope;font-style:normal;color:#8A97B0;margin-top:18px;position:relative;z-index:1}
-.pains{display:grid;gap:14px}
-.pain{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:20px 22px;border-radius:var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--sh);transition:transform .3s var(--ease),border-color .3s}
-.pain:hover{transform:translateX(6px);border-color:#C7D6F5}
-.pain .i{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#FFF4E0;color:#B86E00}
-.pain .i svg{width:24px;height:24px}
-.pain b{display:block;font-size:17px;margin-bottom:2px}.pain span{font-size:15px;color:var(--mute)}
-.fix{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--okL);border:1px solid #BCEBD2;font-size:16px}
-.fix b{color:#0A7A47}
 
 /* who we help */
 .icp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -359,18 +325,17 @@ footer .logo{color:#fff;margin-bottom:12px}
 .sticky.show{transform:none}.sticky .btn{width:100%;box-shadow:0 16px 40px -10px rgba(10,21,48,.5)}
 
 @media(max-width:1080px){.links{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:960px){.hgrid,.prob,.apply{grid-template-columns:minmax(0,1fr)}.sys{max-width:560px}.apply .side{position:static}
+@media(max-width:960px){.apply{grid-template-columns:minmax(0,1fr)}.apply .side{position:static}
   .cases,.why,.ladder{grid-template-columns:minmax(0,1fr)}.lad.l2,.lad.l3{padding-bottom:30px}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.proc .ln{display:none}.team{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body{font-size:16px}.icp,.fit,.svc,.choices.two{grid-template-columns:minmax(0,1fr)}
   .top{font-size:12.5px}nav .wrap{gap:12px;padding:8px 14px}nav .btn{min-height:38px;padding:8px 13px;font-size:13.5px}.logo{font-size:16px}
   .btn{width:100%}nav .btn,.frow .btn.ghost{width:auto}.hbtns{flex-direction:column}.sticky{display:block}
   .tabs{display:flex;width:100%}.tabs button{flex:1;padding:12px 8px;font-size:14px}.member{grid-template-columns:110px minmax(0,1fr);gap:16px}
-  .ev{grid-template-columns:36px minmax(0,1fr);padding:11px 12px}.ev time{display:none}.ev .i{width:36px;height:36px}
   .journey{font-size:12px;gap:4px}.journey span{padding:6px 9px}
-  .pill{font-size:12px;padding:6px 12px 6px 6px;gap:8px}.pill b{font-size:10.5px;white-space:nowrap}
+  .pill{font-size:12px;padding:6px 12px 6px 6px;gap:8px}.pill b{font-size:10.5px;white-space:nowrap;flex:none}.hbtns{align-self:stretch}
   .pillars{grid-template-columns:minmax(0,1fr)}.proc{grid-template-columns:minmax(0,1fr)}.final{border-radius:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .rv-s{opacity:1;transform:none}.ev{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .rv-s{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -382,7 +347,7 @@ footer .logo{color:#fff;margin-bottom:12px}
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/img/sparq-mark.png" alt="" width="24" height="30">Sparq <span>Labs</span></a>
-  <div class="links"><a href="#how">How it works</a><a href="#services">Services</a><a href="#offer">Our offer</a><a href="#about">Team</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#who">Who we help</a><a href="#services">Services</a><a href="#offer">Our offer</a><a href="#about">About</a><a href="#results">Track record</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#apply" data-cta="nav">Book a Strategy Call</a>
 </div></nav>
 
@@ -390,9 +355,9 @@ footer .logo{color:#fff;margin-bottom:12px}
 <!-- HERO: who it's for · the outcome · how · one action, inside the first screen -->
 <header class="band hero" id="top"><div class="wrap">
   <div class="hgrid">
-    <div>
+    <div class="hcopy">
       <div class="pill rv"><b>For AU trades</b>Plumbing · HVAC · Electrical · Roofing · Cleaning · Landscaping · Pest</div>
-      <h1 class="rv" style="--d:60ms">More <span class="hl">booked jobs.</span><br>Less chasing leads.</h1>
+      <h1 class="rv" style="--d:60ms">Consistent <span class="hl">booked jobs</span> for Australian home service businesses.</h1>
       <p class="lead rv" style="--d:120ms">We run your ads, <b>reply to every enquiry within minutes</b> and book qualified homeowners straight into your calendar, so your schedule stays full while you're on the tools.</p>
       <div class="hbtns rv" style="--d:180ms">
         <a class="btn" href="#apply" data-cta="hero">See if you qualify <span class="ar">→</span></a>
@@ -403,20 +368,6 @@ footer .logo{color:#fff;margin-bottom:12px}
         <div class="avs"><img src="/assets/img/nishkarsh-sm.webp" alt="" width="44" height="44"><img src="/assets/img/peter.webp" alt="" width="44" height="44"></div>
         <div><b>Founder-led, hands-on team</b>You work directly with Nishkarsh and Peter, not an account manager.</div>
       </div>
-    </div>
-
-    <!-- Illustration of the system (not a real client's data) -->
-    <div class="rv-s" style="--d:200ms;position:relative">
-      <span class="glow g1"></span><span class="glow g2"></span>
-      <div class="sys" id="sys" aria-label="Illustration: how one enquiry becomes a booked job">
-        <div class="sys-h"><b>One enquiry, start to finish</b><span class="live">Automated</span></div>
-        <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6"/></svg></span><div><b>Homeowner clicks your ad</b><span>"Blocked drain, need someone today"</span></div><time>0:00</time></div>
-        <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><b>Enquiry captured &amp; qualified</b><span>Suburb, job type and urgency checked</span></div><time>0:20</time></div>
-        <div class="ev"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Instant SMS + email reply</b><span>Sent while your crew is still on site</span></div><time>0:45</time></div>
-        <div class="ev done"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Job booked on your calendar</b><span>Confirmation and reminder sent automatically</span></div><time>4:10</time></div>
-        <div class="sys-f"><div style="flex:1"><span>From click to booked</span><div class="sys-bar"><i id="sysBar"></i></div></div><strong id="sysT">0:00</strong></div>
-      </div>
-      <p style="font-size:12px;color:#8A97B0;margin:10px 4px 0">Illustration of the system we build. Timings vary by business.</p>
     </div>
   </div>
 
@@ -433,28 +384,8 @@ footer .logo{color:#fff;margin-bottom:12px}
   <div class="mq"><ul><li>Meta Ads</li><li>Google Ads</li><li>GoHighLevel</li><li>Google Business Profile</li><li>Cal.com</li><li>Twilio SMS</li><li>Stripe</li></ul><ul aria-hidden="true"><li>Meta Ads</li><li>Google Ads</li><li>GoHighLevel</li><li>Google Business Profile</li><li>Cal.com</li><li>Twilio SMS</li><li>Stripe</li></ul></div>
 </div>
 
-<!-- PROBLEM -->
-<section class="band" id="why-it-matters"><div class="wrap prob">
-  <div class="statc rv">
-    <div class="big" data-count="7" data-suf="×">7×</div>
-    <p>Businesses that contacted a new lead <b>within an hour</b> were nearly seven times as likely to qualify it as those that waited even one hour longer.</p>
-    <cite>Harvard Business Review, "The Short Life of Online Sales Leads" (2011), study of 1.25M leads across 42 companies.</cite>
-  </div>
-  <div>
-    <span class="eyebrow rv">The real problem</span>
-    <h2 class="rv">Most jobs aren't lost to competitors. They're lost to <span class="hl-b">slow replies.</span></h2>
-    <p class="lead rv" style="margin-bottom:26px">When you're on a roof or under a sink, you can't answer every call. The homeowner books whoever gets back to them first.</p>
-    <div class="pains">
-      <div class="pain rv"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2zM16 2l6 6M22 2l-6 6"/></svg></span><div><b>Missed calls while you're on a job</b><span>Every unanswered call is a job that goes to the next business on Google.</span></div></div>
-      <div class="pain rv" style="--d:80ms"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><b>Quotes that never get followed up</b><span>No time to chase, so warm enquiries quietly go cold.</span></div></div>
-      <div class="pain rv" style="--d:160ms"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div><b>Feast-or-famine schedule</b><span>Flat out one month, gaps in the calendar the next.</span></div></div>
-    </div>
-    <div class="fix rv"><b>The fix:</b> one connected system that brings in local enquiries, replies in minutes and books the good ones for you.</div>
-  </div>
-</div></section>
-
 <!-- WHO WE HELP -->
-<section class="band soft" id="who"><div class="wrap">
+<section class="band" id="who"><div class="wrap">
   <div class="head rv"><span class="eyebrow">Who we help</span><h2>Built only for Australian home service businesses</h2><p class="lead">Trades and property services run on booked jobs. Here's what we fix in each.</p></div>
   <div class="icp">
     <article class="icpc rv">
@@ -476,6 +407,18 @@ footer .logo{color:#fff;margin-bottom:12px}
   </div>
 </div></section>
 
+<!-- SERVICES -->
+<section class="band soft" id="services"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">What's included</span><h2>More than ads: one system from click to booked job</h2><p class="lead">The first four are the core of every engagement. Pick your category to see what's included.</p>
+    <div class="tabs" role="tablist" aria-label="Choose home service category">
+      <button role="tab" aria-selected="true" aria-controls="svc" data-tab="trades" id="t-trades">Trades &amp; Repairs</button>
+      <button role="tab" aria-selected="false" aria-controls="svc" data-tab="property" id="t-property">Property &amp; Recurring</button>
+    </div>
+  </div>
+  <div class="svc" id="svc" role="tabpanel" aria-labelledby="t-trades"></div>
+  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="services">Get this system for my business <span class="ar">→</span></a><div class="sub">Free strategy call. No obligation.</div></div>
+</div></section>
+
 <!-- HOW IT WORKS -->
 <section class="band dark" id="how"><div class="wrap">
   <div class="head rv"><span class="eyebrow">How it works</span><h2>From first call to a full calendar in 4 steps</h2><p class="lead">We build and run it. You turn up to the jobs.</p></div>
@@ -487,18 +430,6 @@ footer .logo{color:#fff;margin-bottom:12px}
     <div class="ps rv" style="--d:300ms"><div class="b">4</div><h3>Scale with capacity</h3><p>We optimise every month and grow volume as your team is ready for more.</p></div>
   </div>
   <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="how">Start with a free strategy call <span class="ar">→</span></a></div>
-</div></section>
-
-<!-- SERVICES -->
-<section class="band soft" id="services"><div class="wrap">
-  <div class="head rv"><span class="eyebrow">What's included</span><h2>More than ads: one system from click to booked job</h2><p class="lead">The first four are the core of every engagement. Pick your category to see what's included.</p>
-    <div class="tabs" role="tablist" aria-label="Choose home service category">
-      <button role="tab" aria-selected="true" aria-controls="svc" data-tab="trades" id="t-trades">Trades &amp; Repairs</button>
-      <button role="tab" aria-selected="false" aria-controls="svc" data-tab="property" id="t-property">Property &amp; Recurring</button>
-    </div>
-  </div>
-  <div class="svc" id="svc" role="tabpanel" aria-labelledby="t-trades"></div>
-  <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="services">Get this system for my business <span class="ar">→</span></a><div class="sub">Free strategy call. No obligation.</div></div>
 </div></section>
 
 <!-- OFFER -->
@@ -541,8 +472,20 @@ footer .logo{color:#fff;margin-bottom:12px}
   <div class="why" id="why"></div>
 </div></section>
 
+<!-- FIT -->
+<section class="band"><div class="wrap">
+  <div class="head rv"><span class="eyebrow">Is this right for you?</span><h2>We work best with teams ready to grow</h2></div>
+  <div class="fit">
+    <div class="fc y rv"><h3>A great fit if you…</h3><ul>
+      <li>Run a plumbing, HVAC, roofing, electrical, cleaning, landscaping, pest control or other home service business in Australia</li>
+      <li>Can take on more qualified jobs every week</li><li>Want follow-up automated instead of chasing quotes by hand</li><li>Will respond promptly and serve the jobs we book</li></ul></div>
+    <div class="fc n rv" style="--d:100ms"><h3>Not a fit if you…</h3><ul>
+      <li>Can't handle more customers right now</li><li>Only want likes, followers or impressions</li><li>Aren't ready to follow up on new enquiries</li></ul></div>
+  </div>
+</div></section>
+
 <!-- TRACK RECORD (other industries; labelled so it isn't read as home services results) -->
-<section class="band" id="results"><div class="wrap">
+<section class="band soft" id="results"><div class="wrap">
   <div class="head rv"><span class="eyebrow">Our team's track record</span><h2>Results from other industries</h2><p class="lead">Before building this system for home services, our team built the same funnels, automation and booking systems elsewhere. <b>These are not home service results.</b> Each is labelled with its industry.</p></div>
   <div class="cases">
     <div class="cs rv"><div class="hd"><span class="ind">Healthcare training</span><div class="big" data-count="35" data-pre="$" data-suf="k+ MRR">$35k+ MRR</div><div class="mute" style="font-size:14px">Monthly recurring revenue · led by Peter N.</div></div>
@@ -553,18 +496,6 @@ footer .logo{color:#fff;margin-bottom:12px}
       <div class="bd"><div class="row"><b>The goal</b>Turn cold audiences into paying customers through live webinars.</div><div class="row"><b>What we did</b>Launched and ran webinar funnels over the last 5 years.</div><div class="row"><b>Result</b>$100k+ generated in total.</div></div></div>
   </div>
   <div class="ctaRow rv"><a class="btn" href="#apply" data-cta="cases">Book a Strategy Call <span class="ar">→</span></a><div class="sub">Past results in other industries don't guarantee future outcomes.</div></div>
-</div></section>
-
-<!-- FIT -->
-<section class="band soft"><div class="wrap">
-  <div class="head rv"><span class="eyebrow">Is this right for you?</span><h2>We work best with teams ready to grow</h2></div>
-  <div class="fit">
-    <div class="fc y rv"><h3>A great fit if you…</h3><ul>
-      <li>Run a plumbing, HVAC, roofing, electrical, cleaning, landscaping, pest control or other home service business in Australia</li>
-      <li>Can take on more qualified jobs every week</li><li>Want follow-up automated instead of chasing quotes by hand</li><li>Will respond promptly and serve the jobs we book</li></ul></div>
-    <div class="fc n rv" style="--d:100ms"><h3>Not a fit if you…</h3><ul>
-      <li>Can't handle more customers right now</li><li>Only want likes, followers or impressions</li><li>Aren't ready to follow up on new enquiries</li></ul></div>
-  </div>
 </div></section>
 
 <!-- APPLY / BOOK -->
@@ -752,13 +683,6 @@ if('IntersectionObserver' in window && !reduce){
  $$('[data-count]').forEach(el=>cio.observe(el));
 } else $$('.rv,.rv-s').forEach(el=>el.classList.add('in'));
 
-/* hero system animation: steps light up in order, then loop */
-(()=>{ const evs=$$('#sys .ev'),bar=$('#sysBar'),tEl=$('#sysT'),times=evs.map(e=>e.querySelector('time').textContent);
-  const set=n=>{ evs.forEach((e,i)=>e.classList.toggle('on',i<=n)); bar.style.width=((n+1)/evs.length*100)+'%'; tEl.textContent=times[Math.max(n,0)]; };
-  if(reduce){ set(evs.length-1); return; }
-  let n=-1,timer; const step=()=>{ n=(n+1)%(evs.length+1); if(n===evs.length){ timer=setTimeout(()=>{ evs.forEach(e=>e.classList.remove('on')); bar.style.width='0'; tEl.textContent='0:00'; step(); },2200); return; } set(n); timer=setTimeout(step,n===evs.length-1?2600:1100); };
-  const vio=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ if(!timer) setTimeout(step,500); } else { clearTimeout(timer); timer=null; n=-1; } });
-  vio.observe($('#sys')); })();
 
 /* scroll effects */
 const prog=$('#prog'),nav=$('#nav'),proc=$('#proc'),lnI=$('#lnI'),pss=$$('.ps'),hero=$('.hero');

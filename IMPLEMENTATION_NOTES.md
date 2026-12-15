@@ -70,10 +70,10 @@ Fabricated content removed: the 14 sample reviews and the fake avatar "faces" wi
 - **Qualification rules.** `excludedGoals` now disqualifies a lead only when every selected goal is excluded.
 - **Meta Pixel** `1511644267735697` is set in `assets/js/config.js` (`META_PIXEL_ID`). `analytics.js` loads it on index, /book and /thank-you: PageView on every page, `Lead` on a qualified form submit, `Schedule` on a confirmed booking. A `<noscript>` fallback is on each page. Don't also paste Meta's snippet into the HTML, or every event fires twice.
 - **VSL removed.** The video placeholder is gone. When a video is ready, add a section back and set `VSL_EMBED_URL`.
-- **Redesign.**
-  - The hero states who it's for, the outcome, how and one action inside the first screen. It has an animated "one enquiry, start to finish" illustration, labelled as an illustration.
-  - A new "real problem" section cites HBR 2011 on lead response time.
-  - Section order: hero → tools → problem → who → how it works → services → offer → team → why → track record → fit → form → FAQ → final CTA.
-  - Palette: navy brand, blue accents, and amber reserved for actions only. Tokens are in `:root`.
-  - The FAQ is static HTML so crawlers can read it, and there is ProfessionalService JSON-LD.
+- **Redesign (cards, colours, content only).** The previous layout is kept: the centred hero title ("Consistent booked jobs for Australian home service businesses."), the original section order and the nav links. What changed:
+  - Card styling and hover motion.
+  - Navy, blue and amber palette, with amber reserved for action buttons. Tokens are in `:root`.
+  - Tighter copy, and tick microcopy under the CTAs.
+  - The FAQ is static HTML for SEO, plus JSON-LD.
+  - Scroll-reveal is JS-gated, so content never stays hidden if JS fails.
   - `property-services.webp` is 142 KB, replacing the 1 MB JPG.
