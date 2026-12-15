@@ -93,12 +93,33 @@ async function findRecentDuplicateLead(email, submissionHash, windowMinutes = 30
   return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 }
 
+function isMissingColumnError(err) {
+  // PostgREST returns PGRST204 when a column in the payload doesn't exist yet
+  // (e.g. migration 002 hasn't been run).
+  const d = err && err.details;
+  return !!(err && err.status === 400 && d && (d.code === "PGRST204" || /column/i.test(String(d.message || ""))));
+}
+
 async function insertLead(record) {
-  const rows = await supabaseFetch(`${TABLE_NAME}?select=*`, {
-    method: "POST",
-    headers: { Prefer: "return=representation" },
-    body: record,
-  });
+  let rows;
+  try {
+    rows = await supabaseFetch(`${TABLE_NAME}?select=*`, {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: record,
+    });
+  } catch (err) {
+    if (!("primary_goals" in record) || !isMissingColumnError(err)) throw err;
+    // Fallback until supabase/migrations/002 is applied: primary_goal still
+    // holds every selected goal as "; "-separated text.
+    console.warn("[supabase] primary_goals column missing; run migration 002. Saving without it.");
+    const { primary_goals, ...legacy } = record;
+    rows = await supabaseFetch(`${TABLE_NAME}?select=*`, {
+      method: "POST",
+      headers: { Prefer: "return=representation" },
+      body: legacy,
+    });
+  }
   if (!Array.isArray(rows) || rows.length === 0) {
     throw new Error("Supabase insert returned no record");
   }

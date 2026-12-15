@@ -62,3 +62,18 @@ Fabricated content removed: the 14 sample reviews and the fake avatar "faces" wi
 - **Removed fabricated material:** the sample-review marquee (it was visible on the live site because `SHOW_PLACEHOLDERS` was `true`), the "illustrative trend" charts and the fake booking notifications (now labelled "Example"). `SHOW_PLACEHOLDERS` is now `false`, so developer PENDING boxes don't show to visitors.
 - **LTV $300,000 → $30,000:** no LTV example exists anywhere in this repository or its history, so nothing could be changed here. If it appears in the VSL, ad creative or the Cal.com event description, fix it there.
 - **Vercel note:** Vercel doesn't execute `api/lead.php`. With `CAL_LINK` set, the form still continues to the calendar, and the answers travel in the Cal.com booking notes and metadata. Without `CAL_LINK`, visitors see a "couldn't send your details" message.
+
+## Update 7 (multi-select goals, Meta Pixel, CRO redesign)
+- **Goal question is multi-select.** "What are your biggest business goals right now?" uses checkboxes ("Select all that apply", with a live "N selected" count). `/api/lead` accepts `primary_goals: [...]` (and still accepts the old single `primary_goal`). Each value must be one of the allowed options, and at least one is required.
+- **Database.** Run `supabase/migrations/002_multi_select_goals.sql` once in the Supabase SQL Editor for the project Vercel uses (`SUPABASE_URL`). It adds `primary_goals text[]` (GIN-indexed), backfills old rows and reloads the API schema. `primary_goal` is kept and now holds every choice joined with `"; "`, so existing exports keep working. Until the migration runs, leads still save, just without the `primary_goals` column (the server logs a warning).
+  - Example query: `select full_name, primary_goals from bookedout_leads where primary_goals @> array['Automate lead follow-ups'];`
+- **Qualification rules.** `excludedGoals` now disqualifies a lead only when every selected goal is excluded.
+- **Meta Pixel** `1511644267735697` is set in `assets/js/config.js` (`META_PIXEL_ID`). `analytics.js` loads it on index, /book and /thank-you: PageView on every page, `Lead` on a qualified form submit, `Schedule` on a confirmed booking. A `<noscript>` fallback is on each page. Don't also paste Meta's snippet into the HTML, or every event fires twice.
+- **VSL removed.** The video placeholder is gone. When a video is ready, add a section back and set `VSL_EMBED_URL`.
+- **Redesign (cards, colours, content only).** The previous layout is kept: the centred hero title ("Consistent booked jobs for Australian home service businesses."), the original section order and the nav links. What changed:
+  - Card styling and hover motion.
+  - Navy, blue and amber palette, with amber reserved for action buttons. Tokens are in `:root`.
+  - Tighter copy, and tick microcopy under the CTAs.
+  - The FAQ is static HTML for SEO, plus JSON-LD.
+  - Scroll-reveal is JS-gated, so content never stays hidden if JS fails.
+  - `property-services.webp` is 142 KB, replacing the 1 MB JPG.

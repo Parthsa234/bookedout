@@ -64,14 +64,14 @@
     "Improve conversion from enquiries to customers"
   ];
 
-  function renderChoices(containerId, name, options, twoCol) {
+  function renderChoices(containerId, name, options, twoCol, multi) {
     var el = $("#" + containerId);
     if (!el) return;
     el.innerHTML =
-      '<div class="choices' + (twoCol ? " two" : "") + '">' +
+      '<div class="choices' + (twoCol ? " two" : "") + (multi ? " multi" : "") + '">' +
       options.map(function (opt, idx) {
-        return '<label class="choice" style="margin:0;font-weight:400">' +
-          '<input type="radio" name="' + esc(name) + '" value="' + esc(opt) + '"' + (idx === 0 ? " required" : "") + ">" +
+        return '<label class="choice' + (multi ? " check" : "") + '">' +
+          '<input type="' + (multi ? "checkbox" : "radio") + '" name="' + esc(name) + '" value="' + esc(opt) + '"' + (!multi && idx === 0 ? " required" : "") + ">" +
           "<span>" + esc(opt) + "</span></label>";
       }).join("") +
       "</div>";
@@ -80,7 +80,7 @@
   renderChoices("q-business-type", "business_type", BUSINESS_TYPES, true);
   renderChoices("q-service-area", "service_area_choice", SERVICE_AREAS, true);
   renderChoices("q-monthly-appointments", "monthly_appointments", MONTHLY_OPTIONS, true);
-  renderChoices("q-primary-goal", "primary_goal", GOAL_OPTIONS, false);
+  renderChoices("q-primary-goal", "primary_goals", GOAL_OPTIONS, false, true);
 
   var customAreaWrap = $("#wrap-service-area-custom");
   var customAreaInput = $("#f-service-area-custom");
@@ -103,9 +103,11 @@
     Object.keys(saved.fields).forEach(function (k) {
       var els = form.elements[k];
       if (!els) return;
-      if (els.length && els[0] && els[0].type === "radio") {
-        $$('input[name="' + k + '"]', form).forEach(function (r) {
-          r.checked = r.value === saved.fields[k];
+      var savedVal = saved.fields[k];
+      var group = $$('input[name="' + k + '"]', form);
+      if (group.length && (group[0].type === "radio" || group[0].type === "checkbox")) {
+        group.forEach(function (r) {
+          r.checked = Array.isArray(savedVal) ? savedVal.indexOf(r.value) !== -1 : r.value === savedVal;
         });
       } else if (els.tagName) {
         els.value = saved.fields[k];
@@ -189,7 +191,11 @@
       }
       var m = "";
       if (w.classList.contains("qgroup")) {
-        if (!w.querySelector("input:checked")) m = "Please select an option to continue.";
+        if (!w.querySelector("input:checked")) {
+          m = w.querySelector("input[type=checkbox]")
+            ? "Please select at least one goal to continue."
+            : "Please select an option to continue.";
+        }
       } else {
         var f = w.querySelector("input,select");
         var v = (f.value || "").trim();
@@ -242,14 +248,28 @@
     }
     var w = e.target.closest(".f");
     if (w && w.classList.contains("bad")) setErr(w, "");
+    if (e.target.name === "primary_goals") updateGoalCount();
     persist();
   });
+
+  var goalCount = $("#goal-count");
+  function updateGoalCount() {
+    if (!goalCount) return;
+    var n = $$('input[name="primary_goals"]:checked', form).length;
+    goalCount.textContent = n ? n + " selected" : "";
+  }
 
   function collect() {
     var fd = new FormData(form);
     var f = {};
     fd.forEach(function (v, k) {
-      if (k !== "hp_website") f[k] = String(v).trim();
+      if (k === "hp_website") return;
+      v = String(v).trim();
+      if (k === "primary_goals") {
+        (f[k] = f[k] || []).push(v);
+      } else {
+        f[k] = v;
+      }
     });
     return f;
   }
@@ -313,7 +333,7 @@
       business_type: f.business_type || "",
       service_area: resolveServiceArea(f),
       monthly_appointments: f.monthly_appointments || "",
-      primary_goal: f.primary_goal || "",
+      primary_goals: f.primary_goals || [],
       full_name: f.full_name || "",
       email: f.email || "",
       phone: f.phone || "",
@@ -421,4 +441,5 @@
 
   show();
   journey(0);
+  updateGoalCount();
 })();

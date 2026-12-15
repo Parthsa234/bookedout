@@ -118,7 +118,10 @@ function evaluateLeadQualification(lead, overrideConfig) {
   const businessType = String(lead.business_type || "").trim();
   const serviceArea = String(lead.service_area || "").trim();
   const monthlyAppointments = String(lead.monthly_appointments || "").trim();
-  const primaryGoal = String(lead.primary_goal || "").trim();
+  const primaryGoals = (Array.isArray(lead.primary_goals) && lead.primary_goals.length
+    ? lead.primary_goals
+    : [lead.primary_goal]
+  ).map((g) => String(g || "").trim()).filter(Boolean);
 
   // Structural check against supported options
   if (
@@ -218,7 +221,10 @@ function evaluateLeadQualification(lead, overrideConfig) {
 
   if (
     Array.isArray(rules.excludedGoals) &&
-    rules.excludedGoals.some((g) => g.toLowerCase() === primaryGoal.toLowerCase())
+    rules.excludedGoals.length > 0 &&
+    primaryGoals.length > 0 &&
+    // Multi-select: only exclude when EVERY selected goal is excluded.
+    primaryGoals.every((pg) => rules.excludedGoals.some((g) => g.toLowerCase() === pg.toLowerCase()))
   ) {
     matchedRules.push("excluded_goal");
     return {
