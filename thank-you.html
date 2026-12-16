@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="/assets/js/config.js?v=5"></script>
-<script src="/assets/js/analytics.js?v=5"></script>
+<script src="/assets/js/analytics.js?v=6"></script>
 <style>
 :root{--ink:#0B1220;--mute:#55627A;--line:#DCE3EE;--deep:#0A1D44;--blue:#1B5BD8;--blueH:#1449B5;--sky:#E8F0FE;--teal:#0F7A7A;--amber:#B26B00}
 *{box-sizing:border-box}
@@ -152,6 +152,19 @@ footer{text-align:center;font-size:13px;color:var(--mute);padding:20px 16px 28px
 
     document.title = "Strategy Call Confirmed | Sparq Labs";
     S.track("confirmation_view", { state: "meeting_confirmed" });
+
+    /* Meta "Schedule" (via booking_complete) — once per booking, so a refresh
+       or a return visit to this page does not count the same call twice. */
+    var uid = (data.booking && data.booking.uid) || "";
+    var key = "sparq_sched_" + (uid || "unknown");
+    var seen = false;
+    try { seen = localStorage.getItem(key) === "1"; } catch (e) {}
+    if (!seen) {
+      S.track("booking_complete", {
+        content_name: "Free Home Services Growth Strategy Call"
+      }, { eventID: uid ? "schedule_" + uid : undefined });
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+    }
   }
 
   function renderCancelledState(data) {
