@@ -33,13 +33,15 @@
   /* Standard Meta events for the key funnel steps; everything else is custom. */
   var META_STD = { lead_submitted: "Lead", booking_complete: "Schedule", calendar_view: "ViewContent" };
 
-  function track(name, data) {
+  function track(name, data, opts) {
     data = data || {};
+    opts = opts || {};
     try { w.dataLayer.push(Object.assign({ event: name }, data)); } catch (e) {}
     try { if (typeof w.gtag === "function") w.gtag("event", name, data); } catch (e) {}
     try {
       if (typeof w.fbq === "function") {
-        if (META_STD[name]) w.fbq("track", META_STD[name], data);
+        var meta = opts.eventID ? { eventID: String(opts.eventID) } : undefined;
+        if (META_STD[name]) w.fbq("track", META_STD[name], data, meta);
         else w.fbq("trackCustom", name, data);
       }
     } catch (e) {}
